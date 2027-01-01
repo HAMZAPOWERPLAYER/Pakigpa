@@ -37,7 +37,7 @@ The public website [hamzapowerplayer.com](https://hamzapowerplayer.com) redirect
 
 ## Validation and limits
 
-Baseline checks are recorded below. No native SDK initialization, banner display, consent interaction, native build, device test, or performance measurement has been performed for Unity. No Android prebuild with Unity or EAS preview was generated. There are no measured APK size, startup, memory or battery deltas. Existing SQLite, routes, dependencies, legal text and EAS configuration are unchanged.
+The baseline Jest, combined verify and Android export commands were each stopped after 65 seconds (timeout exit 124). They did not complete in this run. Part 5 previously reported 250 passing tests. No native SDK initialization, banner display, consent interaction, native build, device test, or performance measurement has been performed for Unity. No Android prebuild with Unity or EAS preview was generated. There are no measured APK size, startup, memory or battery deltas. Existing SQLite, routes, dependencies, legal text and EAS configuration are unchanged.
 
 ## Owner actions
 
