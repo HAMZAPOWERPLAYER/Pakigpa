@@ -54,7 +54,7 @@ export async function ensureUnityReady(): Promise<boolean> {
     } catch { return false; }
   }
   if (!pending) {
-    pending = native.initialize(UNITY_ADS.gameId, UNITY_ADS.mode === 'test',
+    pending = native.initialize(UNITY_ADS.gameId, UNITY_ADS.testMode,
       current.signal.kind, current.signal.value, current.adsAllowed)
       .then((state) => state === 'INITIALIZED')
       .catch(() => false)

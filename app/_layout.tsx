@@ -8,6 +8,7 @@ import { AppProvider, useApp } from '@/store/AppContext';
 import { useAppFonts } from '@/hooks/useAppFonts';
 import { useTheme } from '@/hooks/useTheme';
 import { ErrorBoundary } from '@/ui/ErrorBoundary';
+import { loadAdPrivacy, watchAdPrivacyExpiry } from '@/ads/privacyStore';
 
 SplashScreen.preventAutoHideAsync().catch(() => {
   // Splash may already be hidden in fast cold-starts — safe to ignore.
@@ -18,6 +19,7 @@ function RootNavigator() {
   const fontsLoaded = useAppFonts();
   const theme = useTheme();
   const pathname = usePathname();
+  useEffect(() => { void loadAdPrivacy(); return watchAdPrivacyExpiry(); }, []);
 
   useEffect(() => {
     if (ready && fontsLoaded) {
@@ -65,6 +67,7 @@ function RootNavigator() {
           name="scale-builder"
           options={{ presentation: 'modal', animation: 'slide_from_bottom' }}
         />
+        <Stack.Screen name="ad-privacy" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="support" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="legal/terms" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="legal/privacy" options={{ animation: 'slide_from_right' }} />

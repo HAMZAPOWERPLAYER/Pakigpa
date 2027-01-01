@@ -132,9 +132,9 @@ The built-in grading tables (HEC, NUST, FAST-NUCES, COMSATS, GIKI, UET, PU, LUMS
 
 ## Monetization
 
-The current build has no advertising, premium tier, IAP, or feature gates enabled; RevenueCat and AdMob are not installed.
+Android supports Unity Ads banners and interstitials. No premium tier, IAP, AdMob or mediation is installed.
 
-Approved plan for a future update: integrate **Unity Ads banner ads on Android only** (interstitials off by default; no AdMob, mediation, or rewarded ads; no iOS ad configuration). Advertising is **not live in this build**. Before shipping that update:
+The EAS production AAB profile enables Unity Ads in live mode. Preview and development use test mode. Ads require an eligible adult privacy choice. See [Part 6](docs/upgrade/PART_6_UNITY_ADS_INTEGRATION.md) for validation and owner-side checks. Before publishing:
 
 - Update the in-app Privacy Policy/Terms (already written to allow for future ad-supported versions) and publish the hosted version.
 - Update `STORE_LISTING.md` and the Play Console Data Safety form to reflect the Unity SDK's actual data collection (e.g. advertising ID, IP address, approximate location, ad interactions, diagnostics).

@@ -1,4 +1,5 @@
-import { canInitializeUnity, UNITY_ADS, type UnityPrivacyDecision } from '@/ads/unityConfig';
+import { canInitializeUnity, type UnityPrivacyDecision } from '@/ads/unityConfig';
+import { readFileSync } from 'node:fs';
 
 const allowed: UnityPrivacyDecision = { adsAllowed: true, signal: { kind: 'opt-in', value: true } };
 describe('Unity advertising gates', () => {
@@ -10,8 +11,11 @@ describe('Unity advertising gates', () => {
     expect(canInitializeUnity('android', true, { ...allowed, adsAllowed: false })).toBe(false);
   });
   it('enables both formats while retaining consent gating', () => {
-    expect(UNITY_ADS.enabled).toBe(true);
-    expect(UNITY_ADS.bannerEnabled).toBe(true);
-    expect(UNITY_ADS.interstitialEnabled).toBe(true);
+    const eas = JSON.parse(readFileSync('eas.json', 'utf8'));
+    expect(eas.build.production.env).toEqual({
+      UNITY_ADS_ENABLED: 'true', UNITY_BANNER_ENABLED: 'true',
+      UNITY_INTERSTITIAL_ENABLED: 'true', UNITY_ADS_TEST_MODE: 'false',
+    });
+    expect(eas.build.preview.env.UNITY_ADS_TEST_MODE).toBe('true');
   });
 });

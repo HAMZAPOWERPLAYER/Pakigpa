@@ -1,24 +1,27 @@
 import { Platform } from 'react-native';
+import Constants from 'expo-constants';
 
 export type UnityMode = 'test' | 'live';
 export type UnityPrivacySignal = {
   kind: 'opt-in' | 'opt-out' | 'non-behavioral';
   value: boolean;
 };
-/** Supplied by the owner-approved, region-aware consent solution. */
+/** Result of the local developer-consent flow. */
 export type UnityPrivacyDecision = {
   adsAllowed: boolean;
   signal: UnityPrivacySignal;
 };
 
+type UnityBuildFlags = { enabled?: boolean; bannerEnabled?: boolean; interstitialEnabled?: boolean; testMode?: boolean };
+const flags = Constants.expoConfig?.extra?.unityAds as UnityBuildFlags | undefined;
 export const UNITY_ADS = {
   gameId: '800572484',
   bannerPlacement: 'BP_Banner_Android',
   interstitialPlacement: 'BP_Interstitial_Android',
-  mode: (process.env.EXPO_PUBLIC_UNITY_ADS_MODE === 'live' ? 'live' : 'test') as UnityMode,
-  enabled: true,
-  bannerEnabled: true,
-  interstitialEnabled: true,
+  enabled: flags?.enabled === true,
+  bannerEnabled: flags?.bannerEnabled === true,
+  interstitialEnabled: flags?.interstitialEnabled === true,
+  testMode: flags?.testMode !== false,
 } as const;
 
 export type UnityState = 'DISABLED' | 'WAITING_FOR_CONSENT' | 'INITIALIZING' | 'INITIALIZED' | 'FAILED' | 'DISPOSED';

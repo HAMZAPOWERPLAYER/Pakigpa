@@ -7,7 +7,10 @@
       "developmentClient": true,
       "distribution": "internal",
       "env": {
-        "EXPO_PUBLIC_UNITY_ADS_MODE": "test"
+        "UNITY_ADS_ENABLED": "true",
+        "UNITY_BANNER_ENABLED": "true",
+        "UNITY_INTERSTITIAL_ENABLED": "true",
+        "UNITY_ADS_TEST_MODE": "true"
       }
     },
     "preview": {
@@ -16,7 +19,10 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_UNITY_ADS_MODE": "test"
+        "UNITY_ADS_ENABLED": "true",
+        "UNITY_BANNER_ENABLED": "true",
+        "UNITY_INTERSTITIAL_ENABLED": "true",
+        "UNITY_ADS_TEST_MODE": "true"
       }
     },
     "production": {
@@ -24,7 +30,10 @@
         "buildType": "app-bundle"
       },
       "env": {
-        "EXPO_PUBLIC_UNITY_ADS_MODE": "live"
+        "UNITY_ADS_ENABLED": "true",
+        "UNITY_BANNER_ENABLED": "true",
+        "UNITY_INTERSTITIAL_ENABLED": "true",
+        "UNITY_ADS_TEST_MODE": "false"
       }
     }
   }

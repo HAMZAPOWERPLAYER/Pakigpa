@@ -89,7 +89,7 @@ export const PRIVACY_POLICY_MD = `
 
 **Effective date:** ${LEGAL_LAST_UPDATED}
 
-PakiGPA is a local-first GPA/CGPA calculator. This Privacy Policy explains what information the App handles, what is stored on your device, and how future ad-supported versions may involve third-party advertising partners. It applies to the current version and to future versions that display advertisements.
+PakiGPA is a local-first GPA/CGPA calculator. This Privacy Policy explains what information the App handles, what is stored on your device, and how Android advertising may involve Unity Ads. It applies to the current version and to future versions that display advertisements.
 
 ## 1. The Short Version
 
@@ -135,11 +135,11 @@ Because your academic data is stored locally:
 
 ## 6. Permissions
 
-The current version requests local file access only when you choose to export or restore a backup. It does not request access to your contacts, camera, microphone, or precise device location. Future ad-supported versions may require network access and other platform permissions used by the advertising SDK (for example, internet access and access to the advertising identifier on Android), as described in Section 4.
+The current version requests local file access only when you choose to export or restore a backup. It does not request access to your contacts, camera, microphone, or precise device location. Android advertising may require network access and platform permissions used by Unity Ads (for example, access to the advertising identifier), as described in Section 4.
 
 ## 7. Children's Privacy
 
-The App is **not directed at children under 13**, and we do not knowingly collect personal information from children under 13. Academic data stays local as described in Section 2. In future ad-supported versions, third-party advertising partners may process limited device and ad-interaction data as described in Section 4; any advertising will be configured to respect applicable children's privacy requirements and age-related settings.
+The App is **not directed at children under 13**, and we do not knowingly collect personal information from children under 13. Academic data stays local as described in Section 2. Advertising choices are available to adults. Users who indicate they are under 18 or decline to provide an age do not receive ad requests.
 
 ## 8. Third-Party Services
 

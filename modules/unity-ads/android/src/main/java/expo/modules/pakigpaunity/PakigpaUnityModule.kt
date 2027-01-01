@@ -23,6 +23,10 @@ private object UnitySession {
 
   fun privacy(kind: String, value: Boolean, allowed: Boolean): Boolean {
     privacyAllowed = allowed
+    // Unity accepts one authoritative signal per applicable framework.
+    UnityAds.userConsent = null
+    UnityAds.userOptOut = null
+    UnityAds.nonBehavioral = null
     when (kind) {
       "opt-in" -> UnityAds.userConsent = value
       "opt-out" -> UnityAds.userOptOut = value

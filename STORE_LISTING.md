@@ -19,7 +19,7 @@ PakiGPA is a simple, fast, local-first CGPA calculator built specifically for Pa
 
 Built by a solo Pakistani developer who wanted a CGPA calculator that actually understands how Pakistani universities grade — no more manually calculating on a spreadsheet or guessing with generic international GPA apps.
 
-Advertising: The current version does not display advertisements. A future Android version may display banner ads served by third-party advertising partners such as Unity Ads. When enabled, those partners may collect device identifiers (such as the advertising ID), IP address, approximate location, ad interaction data, and diagnostics as described in the Privacy Policy (Unity's policy: https://unity.com/legal/privacy-policy). The iOS version does not include advertising.
+Advertising: Android can display Unity Ads banners and occasional interstitials after an adult user makes an advertising privacy choice. Unity may process device identifiers, IP address, approximate location, ad interactions and diagnostics. See the Privacy Policy and https://unity.com/legal/privacy-policy. iOS does not include advertising. Review Play Data Safety and target audience declarations before publishing.
 
 Have feedback or found a bug? Reach out directly:
 📧 hamzapowerplayer.global@gmail.com

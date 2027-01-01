@@ -524,7 +524,7 @@ export default function OnboardingScreen() {
                     'Programs, semesters, courses and settings are stored only on this device.',
                     'No account and no usage analytics in this build.',
                     'Backups and transcripts leave the device only when you choose to export or share them.',
-                    'This build contains no advertising SDK. Future Android versions may add Unity Ads after the policy is updated.',
+                    'Android may show Unity Ads after you choose advertising privacy settings. You can decline or change your choices in Settings.',
                   ].map((line) => (
                     <View key={line} style={styles.privacyRow}>
                       <Check size={15} color={theme.colors.secondary} style={styles.privacyCheck} />

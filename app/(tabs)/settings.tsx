@@ -620,6 +620,14 @@ export default function SettingsScreen() {
           <RowDivider />
           <GroupRow
             icon={<ShieldCheck size={19} color={theme.colors.accent} />}
+            title="Advertising privacy"
+            subtitle="Manage advertising and personalization choices"
+            chevron
+            onPress={() => router.push('/ad-privacy')}
+          />
+          <RowDivider />
+          <GroupRow
+            icon={<ShieldCheck size={19} color={theme.colors.accent} />}
             title="Privacy Policy"
             chevron
             onPress={() => router.push('/legal/privacy')}

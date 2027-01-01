@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { requireNativeView } from 'expo';
-import { usePathname } from 'expo-router';
+import { usePathname, useRouter } from 'expo-router';
+import { Pressable } from 'react-native';
+import { useAdPrivacy, useAdPrivacyLoaded } from './privacyStore';
 import { AppState, Platform, StyleSheet, Text, View, type ViewProps } from 'react-native';
 import { UNITY_ADS } from './unityConfig';
 import { ensureUnityReady, useUnityPrivacyDecision } from './unityRuntime';
@@ -19,6 +21,9 @@ function bannerView(): React.ComponentType<BannerProps> | null {
 /** A single labeled banner, mounted only on the visible academic dashboard. */
 export function UnityBanner() {
   const privacy = useUnityPrivacyDecision();
+  const saved = useAdPrivacy();
+  const loaded = useAdPrivacyLoaded();
+  const router = useRouter();
   const pathname = usePathname();
   const [active, setActive] = useState(AppState.currentState === 'active');
   const [ready, setReady] = useState(false);
@@ -36,6 +41,11 @@ export function UnityBanner() {
     }
     return () => { cancelled = true; };
   }, [active, pathname, privacy]);
+  if (Platform.OS === 'android' && loaded && !saved && active && pathname === '/') {
+    return <Pressable accessibilityRole="button" onPress={() => router.push('/ad-privacy')} style={styles.container}>
+      <Text style={styles.label}>Manage advertising privacy choices</Text>
+    </Pressable>;
+  }
   if (!ready || failed || !privacy?.adsAllowed || !active || pathname !== '/') return null;
   const Banner = bannerView();
   if (!Banner) return null;
