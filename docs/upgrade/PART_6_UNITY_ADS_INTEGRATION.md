@@ -1,6 +1,6 @@
 # Part 6 — Unity Ads integration readiness
 
-**Status: blocked for activation.** No Unity SDK, native module, ad UI or consent flow was added. The existing application remains ad-free. The owner’s Unity-only architecture is unchanged.
+**Status: partial implementation, blocked for activation.** An Android Expo module and banner view are present, with Unity Ads 4.22.0 declared as a Gradle dependency. The application remains ad-free. The owner’s Unity-only architecture is unchanged.
 
 ## Baseline and prerequisite
 
@@ -19,7 +19,7 @@ Sources: [Android integration](https://docs.unity.com/en-us/ads-android/4.22.0/s
 
 ## Proposed implementation after prerequisites
 
-Use an Android-only local Expo module with Kotlin and an idempotent config plugin. Keep the typed identifiers and release flags in one source. Add the Maven dependency through generated native configuration; retain the existing EAS identity and iOS behavior. The [Expo module and plugin tutorial](https://docs.expo.dev/modules/config-plugin-and-native-module-tutorial/) describes the extension points. No native compilation was performed to establish compatibility.
+Use an Android-only local Expo module with Kotlin and an idempotent config plugin. Keep the typed identifiers and release flags in one source. Add the Maven dependency through generated native configuration; retain the existing EAS identity and iOS behavior. The [Expo module and plugin tutorial](https://docs.expo.dev/modules/config-plugin-and-native-module-tutorial/) describes the extension points. The module is autolinked on Android. The first native compilation attempt timed out while downloading Gradle; a retry was started. Native compilation is unverified.
 
 A process-level initialization manager should wait for the applicable consent decision, initialize once, expose disabled/waiting/initializing/initialized/failed/disposed status, and avoid repeated retries. Keep all academic data and calculations independent. Banner views should exist only on a visible eligible screen after initialization, release resources on removal, and handle foreground transitions. Prefer one clearly labeled ad region below the Home academic summary and actions, outside input and navigation areas. No banner should be created during onboarding, editing, recovery or export. Interstitial capability remains disabled by default, with no automatic presentation. Test-mode builds and explicit production configuration are required.
 
@@ -46,3 +46,11 @@ The baseline Jest, combined verify and Android export commands were each stopped
 3. Confirm Play target audiences, regions and the consent solution. Review disclosure drafts and age controls.
 4. Provide the verified Unity seller record and confirm the store website association.
 5. After these gates, implement and test the module, run Android prebuild and Gradle compilation, obtain an EAS preview, and verify test ads, refusal, lifecycle and offline behavior on a device. Measure before and after. Keep interstitials and live ads disabled until explicitly approved.
+
+## Partial implementation and verification
+
+- Added the Android-only local Expo module under `modules/unity-ads`, a Kotlin initialization entry point and a native banner view. The module declares the Unity dependency in its own Gradle file.
+- Added typed identifiers and disabled-by-default flags in `src/ads/unityConfig.ts` and gate tests in `__tests__/unit/unityConfig.test.ts`.
+- TypeScript, the two new Jest tests, Android prebuild and Expo autolinking passed in the latest check. Prebuild used an isolated temporary copy.
+- The native view is not connected to Home or a JavaScript bridge facade. Interstitial support, an approved consent provider, release configuration and privacy settings remain unimplemented.
+- No Unity ads have been displayed or tested on a device. No production release has been made.
