@@ -44,7 +44,7 @@ No paid premium feature or subscription is offered in the current version. If a 
 - Refunds are subject to the **standard refund policy of Google Play / Apple**, not to any separate refund policy of ours. No partial refunds will be issued for partially used subscription periods.
 - Premium features are licensed to you, non-transferably, for use on devices associated with your platform account.
 
-The current version is free to use and contains no advertising SDK. Future Android versions may add banner advertisements served by third-party advertising partners such as Unity Ads, but only after the Privacy Policy and in-app disclosures are updated, as described in the Privacy Policy. Any advertising is separate from paid features and does not change the terms above.
+The app is free to use. Android builds can display banner and interstitial advertisements served by Unity Ads when the applicable privacy decision permits them. The Privacy Policy describes this processing. Any advertising is separate from paid features and does not change the terms above.
 
 ## 6. Prohibited Use
 
@@ -96,24 +96,22 @@ PakiGPA is a local-first GPA/CGPA calculator. This Privacy Policy explains what 
 - **No account is required.** We do not operate a backend server that stores your academic records.
 - **Your academic data is stored locally on your device.** Programs, semesters, courses, grades, credit hours, custom grading scales, and settings are kept in local storage on your device.
 - **Your academic data leaves your device only when you choose.** This happens if you export or share a backup or transcript yourself, or through your device's operating-system or platform backup if you have one enabled.
-- **The current build contains no advertising SDK and no usage analytics.** Future Android versions may add banner advertisements served by third-party advertising partners such as Unity Ads, and this Policy will be updated before that happens. If ads are added, those partners may collect limited device and ad-interaction data as described in Section 4.
+- **Android builds include Unity Ads.** When enabled after an applicable privacy decision, Unity may process device and ad-interaction information as described in Section 4. The iOS build does not use Unity Ads.
 
 ## 2. Data Collection
 
 - **Academic data (programs, semesters, courses, grades, credit hours, custom scales):** entered by you and stored locally on your device, in the App's local database. We do not receive this data. It leaves your device only if you explicitly export or share it yourself (for example, a transcript PDF or a JSON backup) or through your device's own backup if enabled.
 - **Settings (theme, haptics, selected scale, onboarding state):** stored locally on your device.
 - **Account and contact data:** The App has no login, no user accounts, and no email collection. We do not ask for your name, email address, phone number, or contacts. If you contact support by email or phone, we receive only the information you choose to send us, and we use it to respond to your request.
-- **Advertising data (future ad-supported versions):** see Section 4. Third-party advertising partners may collect device identifiers (such as your advertising ID), IP address, approximate location, ad interaction data, and diagnostics.
+- **Advertising data (Android when ads are enabled):** see Section 4. Third-party advertising partners may collect device identifiers (such as your advertising ID), IP address, approximate location, ad interaction data, and diagnostics.
 
 ## 3. Analytics, Diagnostics and Third-Party SDKs
 
-PakiGPA is built using third-party platform and open-source components (such as Expo and React Native), so third-party SDKs and components are present in the App. The current version does not send usage analytics or crash reports to us. Future versions may include a third-party advertising SDK as described in Section 4. If we introduce analytics or crash-reporting services in the future, we will update this Privacy Policy before they are enabled and describe the provider, the data involved, and any available choices.
+PakiGPA is built using third-party platform and open-source components (such as Expo and React Native), so third-party SDKs and components are present in the App. The current version does not send usage analytics or crash reports to us. Android includes the Unity Ads SDK described in Section 4. If we introduce analytics or crash-reporting services in the future, we will update this Privacy Policy before they are enabled and describe the provider, the data involved, and any available choices.
 
-## 4. Advertising (Future Ad-Supported Versions)
+## 4. Android Advertising
 
-The current build ships without an advertising SDK. This section explains how advertising would work if it is added in a future release, and this Privacy Policy is written to cover those future ad-supported versions as well.
-
-If advertising is enabled in a future version, it is planned initially for Android only. Ad-supported versions may display banner advertisements served by third-party advertising partners, including **Unity Ads** (Unity Technologies). Interstitial and rewarded ads are not part of the current plan, and the iOS version does not include advertising configuration. If these plans change, this Privacy Policy will be updated before the change takes effect.
+Android builds include Unity Ads for banner and interstitial advertisements. The SDK is initialized only when the applicable privacy decision permits advertising. The iOS version does not include Unity Ads. Rewarded and app-open ads are not used.
 
 When advertisements are shown, the advertising partner and its service providers may collect and process:
 
@@ -124,7 +122,7 @@ When advertisements are shown, the advertising partner and its service providers
 
 Unity Ads processes this information under its own privacy policy, available at [Unity's Privacy Policy](https://unity.com/legal/privacy-policy). We do not send your academic data (programs, semesters, courses, grades, or custom scales) to advertising partners.
 
-Before any ad-supported version is released, we will update this Privacy Policy, revise the Effective date, and disclose the advertising partner and its data practices. Where required by law or platform policy, we will provide in-app notice or choices. You can also manage or reset your advertising ID in your device's settings.
+Where required by law or platform policy, advertising must wait for the applicable in-app privacy choice. The approved consent solution and available choices depend on the applicable region and audience. You can also manage or reset your advertising ID in your device's settings.
 
 ## 5. Data Deletion
 
@@ -145,7 +143,7 @@ The App is **not directed at children under 13**, and we do not knowingly collec
 
 ## 8. Third-Party Services
 
-Opening the Play Store listing (Rate) or using the share sheet (Share, transcript export, backup export/restore) happens through your device's own system components and is governed by their respective policies. Future ad-supported versions will use third-party advertising services such as Unity Ads, governed by their own privacy policies (see Section 4).
+Opening the Play Store listing (Rate) or using the share sheet (Share, transcript export, backup export/restore) happens through your device's own system components and is governed by their respective policies. Android advertising uses Unity Ads, governed by its own privacy policy (see Section 4).
 
 ## 9. Changes to This Policy
 

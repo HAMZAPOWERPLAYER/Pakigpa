@@ -54,3 +54,11 @@ The baseline Jest, combined verify and Android export commands were each stopped
 - TypeScript, the two new Jest tests, Android prebuild and Expo autolinking passed in the latest check. Prebuild used an isolated temporary copy.
 - The native view is not connected to Home or a JavaScript bridge facade. Interstitial support, an approved consent provider, release configuration and privacy settings remain unimplemented.
 - No Unity ads have been displayed or tested on a device. No production release has been made.
+
+## Production configuration and remaining evidence
+
+The EAS production profile selects live mode and an AAB. Development and preview select test mode. Both format capabilities are enabled. The native manager limits interstitials to one per session and at least ten minutes between presentations. The only presentation hook is the explicit Help & Support back action; no launch or academic workflow triggers an interstitial. Home displays a labeled banner only after initialization and an allowed privacy decision.
+
+The approved consent solution has not been supplied. Its adapter must call `publishUnityPrivacyDecision` with the applicable opt-in, opt-out or non-behavioral signal and whether ads are allowed, and update the decision on refusal or withdrawal. Until then no SDK initialization or ad request occurs. Do not substitute a generic acceptance button. The owner must supply the audience, regions and approved solution and review the updated disclosures before live distribution.
+
+Verify in Unity Dashboard that Android Game ID 800572484 owns both named units, that their formats are banner and interstitial respectively, and that they support direct integration rather than bidding-only delivery. Confirm test mode and test devices, age controls and creative exclusions. Confirm the Play target audience and applicable Families requirements. Verify the actual SDK data disclosures and seller record before publishing. Dashboard and device checks remain unverified.

@@ -1,4 +1,6 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useEffect } from 'react';
+import { useRouter } from 'expo-router';
+import { preloadUnityInterstitial, showUnityInterstitial, useUnityPrivacyDecision } from '@/ads/unityRuntime';
 import { Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import {
@@ -97,11 +99,22 @@ export default function SupportScreen() {
     ).catch(() => undefined);
   }, []);
 
+  const router = useRouter();
+  const privacy = useUnityPrivacyDecision();
+  useEffect(() => {
+    if (privacy?.adsAllowed) void preloadUnityInterstitial();
+  }, [privacy]);
+  const onBack = useCallback(() => {
+    router.back();
+    // Only this explicit support-to-settings transition may show a ready ad.
+    void showUnityInterstitial();
+  }, [router]);
+
   const gradientColors: [string, string] = [theme.colors.gradientStart, theme.colors.gradientEnd];
 
   return (
     <Screen>
-      <Header title="Help & Support" subtitle="We usually reply within a day" />
+      <Header title="Help & Support" subtitle="We usually reply within a day" onBack={onBack} />
       <ScrollView
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}

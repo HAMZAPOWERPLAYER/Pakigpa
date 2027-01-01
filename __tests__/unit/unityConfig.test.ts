@@ -1,16 +1,17 @@
-import { canInitializeUnity, UNITY_ADS } from '@/ads/unityConfig';
+import { canInitializeUnity, UNITY_ADS, type UnityPrivacyDecision } from '@/ads/unityConfig';
 
+const allowed: UnityPrivacyDecision = { adsAllowed: true, signal: { kind: 'opt-in', value: true } };
 describe('Unity advertising gates', () => {
   it('requires Android, enablement and an approved consent decision', () => {
-    expect(canInitializeUnity('android', true, true)).toBe(true);
-    expect(canInitializeUnity('ios', true, true)).toBe(false);
-    expect(canInitializeUnity('android', false, true)).toBe(false);
+    expect(canInitializeUnity('android', true, allowed)).toBe(true);
+    expect(canInitializeUnity('ios', true, allowed)).toBe(false);
+    expect(canInitializeUnity('android', false, allowed)).toBe(false);
     expect(canInitializeUnity('android', true, null)).toBe(false);
-    expect(canInitializeUnity('android', true, false)).toBe(false);
+    expect(canInitializeUnity('android', true, { ...allowed, adsAllowed: false })).toBe(false);
   });
-  it('keeps live advertising and interstitials disabled by default', () => {
-    expect(UNITY_ADS.enabled).toBe(false);
-    expect(UNITY_ADS.testMode).toBe(true);
-    expect(UNITY_ADS.interstitialEnabled).toBe(false);
+  it('enables both formats while retaining consent gating', () => {
+    expect(UNITY_ADS.enabled).toBe(true);
+    expect(UNITY_ADS.bannerEnabled).toBe(true);
+    expect(UNITY_ADS.interstitialEnabled).toBe(true);
   });
 });

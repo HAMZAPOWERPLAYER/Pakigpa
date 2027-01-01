@@ -1,3 +1,4 @@
+import { UnityBanner } from '@/ads/UnityBanner';
 import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import {
   Alert,
@@ -918,6 +919,7 @@ export default function HomeScreen() {
         keyExtractor={keyExtractor}
         renderItem={renderSemester}
         ListHeaderComponent={
+          <>
           <DashboardHeader
             cumulative={cumulative}
             activeDegree={activeDegree}
@@ -937,6 +939,8 @@ export default function HomeScreen() {
             onOpenSemester={openSemester}
             onOpenActivity={openActivity}
           />
+          <UnityBanner />
+          </>
         }
         ListFooterComponent={
           <View style={styles.footer}>

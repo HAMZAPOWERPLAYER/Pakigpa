@@ -13,11 +13,12 @@ export interface HeaderProps {
   eyebrow?: string;
   /** Hides the back chevron (for root screens). */
   noBack?: boolean;
+  onBack?: () => void;
   right?: React.ReactNode;
   testID?: string;
 }
 
-export function Header({ title, subtitle, eyebrow, noBack = false, right, testID }: HeaderProps) {
+export function Header({ title, subtitle, eyebrow, noBack = false, onBack, right, testID }: HeaderProps) {
   const theme = useTheme();
   const router = useRouter();
 
@@ -28,7 +29,8 @@ export function Header({ title, subtitle, eyebrow, noBack = false, right, testID
           <Pressable
             onPress={() => {
               hapticLight();
-              router.back();
+              if (onBack) onBack();
+              else router.back();
             }}
             style={({ pressed }) => [
               styles.backButton,
