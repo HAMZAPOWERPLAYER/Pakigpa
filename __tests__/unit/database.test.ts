@@ -603,3 +603,82 @@ describe('migrateDatabase — idempotency', () => {
     ).toEqual([{ id: 'd-partial', total_credits: 120, target_cgpa: null }]);
   });
 });
+
+describe('migrateDatabase — SDK 54 → SDK 58 upgrade preservation', () => {
+  it('leaves a complete SDK 54 v2 database byte-for-byte unchanged on open', () => {
+    const db = freshDb();
+
+    // Build the exact on-disk shape an installed SDK 54 build leaves behind:
+    // v1 tables plus the two v2 columns, user_version = 2, populated rows.
+    db.raw.exec(V1_SCHEMA_SQL);
+    db.raw.exec('ALTER TABLE degrees ADD COLUMN total_credits REAL;');
+    db.raw.exec('ALTER TABLE degrees ADD COLUMN target_cgpa REAL;');
+    db.raw.exec('PRAGMA user_version = 2;');
+
+    db.raw
+      .prepare(
+        'INSERT INTO degrees (id, name, scale_id, total_credits, target_cgpa, created_at) VALUES (?, ?, ?, ?, ?, ?);',
+      )
+      .run('deg-1', 'BS Computer Science', 'builtin-hec', 136, 3.75, TS.t1);
+    db.raw
+      .prepare(
+        'INSERT INTO degrees (id, name, scale_id, total_credits, target_cgpa, created_at) VALUES (?, ?, ?, ?, ?, ?);',
+      )
+      .run('deg-2', 'BSc Electrical Engineering', 'custom-scale-1', null, null, TS.t2);
+    db.raw
+      .prepare(
+        'INSERT INTO semesters (id, degree_id, name, term, sort_order, created_at) VALUES (?, ?, ?, ?, ?, ?);',
+      )
+      .run('sem-1', 'deg-1', 'Semester 1', 'Fall 2025', 1, TS.t1);
+    db.raw
+      .prepare(
+        'INSERT INTO semesters (id, degree_id, name, term, sort_order, created_at) VALUES (?, ?, ?, ?, ?, ?);',
+      )
+      .run('sem-2', 'deg-1', 'Semester 2', 'Spring 2026', 2, TS.t2);
+    db.raw
+      .prepare(
+        'INSERT INTO courses (id, semester_id, name, credit_hours, grade_letter, marks_pct, sort_order, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?);',
+      )
+      .run('crs-1', 'sem-1', 'Programming Fundamentals', 4, 'A', null, 1, TS.t1);
+    db.raw
+      .prepare(
+        'INSERT INTO courses (id, semester_id, name, credit_hours, grade_letter, marks_pct, sort_order, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?);',
+      )
+      .run('crs-2', 'sem-1', 'Calculus I', 3, null, 82.5, 2, TS.t2);
+    db.raw
+      .prepare(
+        'INSERT INTO courses (id, semester_id, name, credit_hours, grade_letter, marks_pct, sort_order, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?);',
+      )
+      .run('crs-3', 'sem-2', 'Discrete Mathematics', 3, 'B+', 78.25, 1, TS.t3);
+    const scale = makeCustomScale();
+    db.raw
+      .prepare(
+        'INSERT INTO custom_scales (id, name, university, kind, grades_json, note, created_at) VALUES (?, ?, ?, ?, ?, ?, ?);',
+      )
+      .run(
+        scale.id,
+        scale.name,
+        scale.university,
+        scale.kind,
+        JSON.stringify(scale.grades),
+        'stored note',
+        scale.createdAt,
+      );
+
+    const snapshot = () => ({
+      degrees: db.adapter.getAllSync('SELECT * FROM degrees ORDER BY id;'),
+      semesters: db.adapter.getAllSync('SELECT * FROM semesters ORDER BY id;'),
+      courses: db.adapter.getAllSync('SELECT * FROM courses ORDER BY id;'),
+      customScales: db.adapter.getAllSync('SELECT * FROM custom_scales ORDER BY id;'),
+      indexes: indexNames(db.adapter),
+      userVersion: db.adapter.getFirstSync<{ user_version: number }>('PRAGMA user_version;'),
+    });
+
+    const before = snapshot();
+    expect(() => migrateDatabase(db.adapter)).not.toThrow();
+    expect(snapshot()).toEqual(before);
+    expect(db.adapter.getFirstSync<{ foreign_keys: number }>('PRAGMA foreign_keys;')).toEqual({
+      foreign_keys: 1,
+    });
+  });
+});

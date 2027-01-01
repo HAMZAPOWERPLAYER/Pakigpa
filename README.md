@@ -23,13 +23,13 @@ PakiGPA is a production-grade, **local-first** GPA/CGPA calculator built with Ex
 
 | Layer | Choice |
 |---|---|
-| Framework | Expo SDK 54 · React Native 0.81 · React 19 |
-| Navigation | Expo Router v6 (file-based) |
+| Framework | Expo SDK 58 · React Native 0.88 · React 19.3 |
+| Navigation | Expo Router (SDK 58, file-based) |
 | Language | TypeScript strict (zero `any`, zero suppression) |
 | Data | `expo-sqlite` (migrations, transactions, write-queue) + AsyncStorage (settings) |
 | Validation | Zod at every boundary (forms, restore imports, settings) |
 | Animation | react-native-reanimated 4 |
-| Charts | react-native-svg + react-native-chart-kit |
+| Charts | react-native-svg (custom chart components) |
 | Icons/Fonts | lucide-react-native · Inter via @expo-google-fonts |
 | Legal docs | react-native-markdown-display (in-app, themed) |
 | PDF | expo-print + expo-sharing |
@@ -56,7 +56,7 @@ src/
   │                     # ModalSheet, GpaRing, TrendChart, Skeleton, EmptyState…
   legal/documents.ts    # Terms & Privacy content
   types/                # domain types + Result<T>
-__tests__/unit/         # 164 tests across 9 suites (logic, DB/migrations, repositories, backup/restore)
+__tests__/unit/         # 170 tests across 10 suites (logic, DB/migrations, repositories, backup/restore, SDK config)
 ```
 
 **Data integrity:** every write funnels through a serialized write-queue (`src/lib/writeQueue.ts`) — rapid edits can never interleave into read-modify-write races. Destructive multi-table operations run in SQLite transactions. All reads validate on load; corrupt storage falls back to defaults, never crashes.
@@ -65,7 +65,7 @@ __tests__/unit/         # 164 tests across 9 suites (logic, DB/migrations, repos
 
 ## Getting started
 
-Node 22+ is recommended for the test suite (`__tests__/unit/database.test.ts` uses Node's built-in `node:sqlite` as an isolated test double; app code does not use `node:sqlite`).
+Expo SDK 58 tooling requires Node 22.13+ (or 24.3+); Node 22+ is also required for the test suite (`__tests__/unit/database.test.ts` uses Node's built-in `node:sqlite` as an isolated test double; app code does not use `node:sqlite`).
 
 ```bash
 npm install        # already vendored if you received node_modules
@@ -73,11 +73,11 @@ npx expo start     # Expo Go for dev
 ```
 
 - `npm run typecheck` — tsc --noEmit (passes with 0 errors)
-- `npm test` — 164 tests across 9 suites (all passing)
+- `npm test` — 170 tests across 10 suites (all passing)
 - `npm run audit` — pre-release static audit (passes)
 - `npm run verify` — audit + typecheck + tests (passes)
 
-## QA status (Part 2 checklist)
+## QA status (current checklist)
 
 Machine-verified in this environment:
 
@@ -97,6 +97,8 @@ Machine-verified in this environment:
 - ✅ Empty states on Home, Semester, Planner, Trends; ErrorBoundary wraps the app
 - ✅ Developer Support shows HAMZA · hamzapowerplayer.global@gmail.com · +92 312 9584661
 - ✅ Legal pages render as themed, scrollable in-app markdown
+- ✅ Expo SDK 58 upgrade verified: `expo-doctor` 20/20, `expo install --check`, Android export, and Android/iOS `expo prebuild` pass; TypeScript 6 strict typecheck passes; legacy SDK 54 v2 database is preserved untouched by the current migration path
+- ✅ SDK 58 regression suite (`sdk58Compatibility.test.ts`) guards removed app config fields, dependency alignment, TypeScript 6 config, and removed React Native APIs
 
 Requires a real device/emulator to confirm (cannot be verified from this build host):
 
@@ -119,6 +121,8 @@ eas submit -p android --latest
 ```
 
 App ID: `com.hamzapowerplayer.pakigpa` · versionCode managed in `app.json`. The current build's permissions are the minimal set implied by used modules (file pick/share only) — no precise location, contacts, camera, or microphone permissions. Future Android ad-supported builds will add the advertising SDK's required network/advertising-ID permissions and must disclose them in the Privacy Policy and Play Console Data Safety form.
+
+The SDK 58 upgrade updated native dependencies and requires a **fresh EAS build**; local verification covers Expo prebuild, export, and strict typecheck/tests, not a new cloud build or installable APK/AAB.
 
 ## ⚠️ Pre-release verification (important)
 

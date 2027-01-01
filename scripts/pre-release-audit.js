@@ -31,6 +31,9 @@ const allSrc = srcFiles.map((f) => fs.readFileSync(f, 'utf8')).join('\n');
 const implicit = new Set([
   'expo', 'react', 'expo-router', 'expo-status-bar',
   'expo-font', 'expo-splash-screen', 'expo-constants',
+  // Config-plugin-only runtime package that applies app.json
+  // userInterfaceStyle/background settings on Android.
+  'expo-system-ui',
 ]);
 
 // Native peer dependencies of expo-router/react-navigation: they must be
@@ -95,7 +98,15 @@ if (/:\s*any\b|<any[,>]|\bas any\b|\bany\[\]/.test(codeNoStrings)) {
 
 // ---- 3. Config completeness ----
 if (!app.icon || !fs.existsSync(app.icon)) fail('icon missing'); else pass('icon present');
-if (!app.splash || !fs.existsSync(app.splash.image)) fail('splash missing'); else pass('splash present');
+// SDK 58 removed the legacy top-level `splash` config; the splash screen is
+// configured through the expo-splash-screen config plugin.
+const splashPlugin = (app.plugins || []).find(
+  (plugin) => plugin === 'expo-splash-screen' || (Array.isArray(plugin) && plugin[0] === 'expo-splash-screen'),
+);
+const splashConfig = Array.isArray(splashPlugin) ? splashPlugin[1] : null;
+const splashImage = splashConfig && splashConfig.image;
+if (!splashPlugin || !splashImage || !fs.existsSync(splashImage)) fail('splash missing');
+else pass('splash present');
 if (!app.android || !app.android.package) fail('android package missing');
 else pass(`package ${app.android.package}`);
 if (!app.ios || !app.ios.bundleIdentifier) fail('ios bundle id missing');
@@ -104,7 +115,7 @@ if (!app.android || app.android.permissions === undefined) fail('android permiss
 else pass(`android permissions: [${app.android.permissions.join(', ')}]`);
 
 // ---- 4. Asset PNG validity ----
-const assets = [app.icon, app.splash.image, app.android && app.android.adaptiveIcon && app.android.adaptiveIcon.foregroundImage];
+const assets = [app.icon, splashImage, app.android && app.android.adaptiveIcon && app.android.adaptiveIcon.foregroundImage];
 for (const a of assets.filter(Boolean)) {
   const d = fs.readFileSync(a);
   if (d.slice(0, 8).toString('hex') !== '89504e470d0a1a0a') fail(`invalid PNG: ${a}`);
