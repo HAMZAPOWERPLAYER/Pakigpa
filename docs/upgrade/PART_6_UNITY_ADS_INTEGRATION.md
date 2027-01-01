@@ -62,3 +62,7 @@ The EAS production profile selects live mode and an AAB. Development and preview
 The approved consent solution has not been supplied. Its adapter must call `publishUnityPrivacyDecision` with the applicable opt-in, opt-out or non-behavioral signal and whether ads are allowed, and update the decision on refusal or withdrawal. Until then no SDK initialization or ad request occurs. Do not substitute a generic acceptance button. The owner must supply the audience, regions and approved solution and review the updated disclosures before live distribution.
 
 Verify in Unity Dashboard that Android Game ID 800572484 owns both named units, that their formats are banner and interstitial respectively, and that they support direct integration rather than bidding-only delivery. Confirm test mode and test devices, age controls and creative exclusions. Confirm the Play target audience and applicable Families requirements. Verify the actual SDK data disclosures and seller record before publishing. Dashboard and device checks remain unverified.
+
+### Latest verification
+
+TypeScript passed, and the focused Unity gate suite passed two tests. The full Jest run, Android Metro export and native Gradle compile each reached their time limit in the latest attempt. No native build or device ad display has been verified. Production mode selects live ads only after the approved consent adapter supplies an allowed decision. Dashboard compatibility, age settings and device test results remain outstanding.
