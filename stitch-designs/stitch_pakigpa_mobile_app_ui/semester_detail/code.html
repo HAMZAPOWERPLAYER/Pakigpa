@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Semester Detail - EduGrade PK</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#c3c0ff",
+                        "secondary": "#006b5f",
+                        "secondary-fixed-dim": "#3cddc7",
+                        "surface-dim": "#dcd8e5",
+                        "outline": "#777587",
+                        "tertiary-fixed": "#ffdbcc",
+                        "on-tertiary-fixed": "#351000",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#c7c4d8",
+                        "on-secondary-container": "#007165",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface": "#fcf8ff",
+                        "secondary-fixed": "#62fae3",
+                        "surface-variant": "#e4e1ee",
+                        "on-tertiary-container": "#ffd2be",
+                        "on-background": "#1b1b24",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#4d44e3",
+                        "inverse-primary": "#c3c0ff",
+                        "background": "#fcf8ff",
+                        "surface-container-high": "#eae6f4",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "surface-container-low": "#f5f2ff",
+                        "surface-container": "#f0ecf9",
+                        "surface-container-highest": "#e4e1ee",
+                        "primary-container": "#4f46e5",
+                        "on-primary-container": "#dad7ff",
+                        "inverse-surface": "#302f39",
+                        "tertiary-container": "#a44100",
+                        "primary": "#3525cd",
+                        "tertiary": "#7e3000",
+                        "inverse-on-surface": "#f3effc",
+                        "tertiary-fixed-dim": "#ffb695",
+                        "on-secondary-fixed-variant": "#005047",
+                        "on-secondary-fixed": "#00201c",
+                        "primary-fixed": "#e2dfff",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#fcf8ff",
+                        "on-tertiary-fixed-variant": "#7b2f00",
+                        "on-surface": "#1b1b24",
+                        "on-primary-fixed": "#0f0069",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#464555",
+                        "secondary-container": "#62fae3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "base": "4px",
+                        "container-margin": "20px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "lg": "24px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "title-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "numeric-stat": ["Inter"],
+                        "display": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "numeric-stat": ["48px", { "lineHeight": "1", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+                        "display": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        /* Custom Shadows for Modern Academic feel */
+        .shadow-level-1 {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .shadow-level-2 {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+        .accent-gradient {
+            background: linear-gradient(135deg, theme('colors.primary') 0%, theme('colors.secondary') 100%);
+        }
+        .soft-pill {
+            background-color: rgba(98, 250, 227, 0.1); /* Mint / secondary-fixed with opacity */
+            color: theme('colors.secondary');
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col pt-16 pb-28">
+<!-- Top Navigation (Mobile App Context) -->
+<!-- Applying Shared Component Instructions for TopAppBar (suppressed shell for linear/details context, but user explicitly asked for header with back chevron) -->
+<!-- Note: Following user instructions "Header: Back chevron, "Semester 4" title..." over global nav shell -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-container-margin h-16 bg-surface/80 backdrop-blur-md shadow-sm border-b-0">
+<button class="text-on-surface-variant hover:bg-surface-variant/50 transition-colors p-2 rounded-full w-10 h-10 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<div class="flex flex-col items-center justify-center">
+<h1 class="font-title-lg text-title-lg text-on-surface">Semester 4</h1>
+<span class="font-label-md text-label-md text-on-surface-variant">Fall 2025</span>
+</div>
+<div class="w-10"></div> <!-- Placeholder for balance -->
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow px-container-margin md:max-w-screen-md md:mx-auto w-full pt-lg space-y-lg">
+<!-- Action Row -->
+<div class="flex justify-between items-center bg-surface-container-low rounded-lg p-sm shadow-level-1 border border-outline-variant">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center rounded-full hover:bg-surface-variant/50" title="Rename">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center rounded-full hover:bg-surface-variant/50" title="Duplicate">
+<span class="material-symbols-outlined text-[20px]" data-icon="content_copy">content_copy</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center rounded-full hover:bg-surface-variant/50" title="Move Up">
+<span class="material-symbols-outlined text-[20px]" data-icon="arrow_upward">arrow_upward</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center rounded-full hover:bg-surface-variant/50" title="Move Down">
+<span class="material-symbols-outlined text-[20px]" data-icon="arrow_downward">arrow_downward</span>
+</button>
+<button class="p-2 text-error hover:bg-error-container transition-colors flex items-center justify-center rounded-full" title="Delete">
+<span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span>
+</button>
+</div>
+<!-- GPA Summary Card (Hero Style) -->
+<div class="accent-gradient rounded-xl p-md shadow-level-2 text-on-primary flex flex-col relative overflow-hidden">
+<!-- Decorative blur blob -->
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-white/20 rounded-full blur-2xl"></div>
+<div class="flex justify-between items-end relative z-10">
+<div>
+<h2 class="font-label-md text-label-md opacity-90 uppercase tracking-wider mb-1">Semester GPA</h2>
+<div class="font-numeric-stat text-numeric-stat">3.62</div>
+</div>
+<div class="flex gap-md text-right">
+<div>
+<div class="font-label-md text-label-md opacity-90">Credits</div>
+<div class="font-title-lg text-title-lg">15</div>
+</div>
+<div>
+<div class="font-label-md text-label-md opacity-90">Courses</div>
+<div class="font-title-lg text-title-lg">5</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Course List -->
+<div class="space-y-sm">
+<h3 class="font-title-lg text-title-lg text-on-surface mb-md px-1">Courses</h3>
+<!-- Course Item 1 -->
+<div class="bg-surface-container-lowest rounded-[16px] p-md border border-outline-variant shadow-level-1 flex items-center justify-between group hover:shadow-level-2 transition-shadow">
+<div class="flex-grow pr-sm">
+<h4 class="font-body-lg text-body-lg text-on-surface font-semibold mb-1">Data Structures</h4>
+<span class="font-body-md text-body-md text-on-surface-variant">3 Credits</span>
+</div>
+<div class="flex items-center gap-gutter">
+<div class="text-right">
+<div class="font-headline-md text-headline-md text-primary">A-</div>
+<div class="font-label-md text-label-md text-on-surface-variant">3.7 Pts</div>
+</div>
+<button aria-label="Edit Course" class="text-outline hover:text-primary transition-colors p-1">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span>
+</button>
+</div>
+</div>
+<!-- Course Item 2 -->
+<div class="bg-surface-container-lowest rounded-[16px] p-md border border-outline-variant shadow-level-1 flex items-center justify-between group hover:shadow-level-2 transition-shadow">
+<div class="flex-grow pr-sm">
+<h4 class="font-body-lg text-body-lg text-on-surface font-semibold mb-1">Linear Algebra</h4>
+<span class="font-body-md text-body-md text-on-surface-variant">3 Credits</span>
+</div>
+<div class="flex items-center gap-gutter">
+<div class="text-right">
+<div class="font-headline-md text-headline-md text-primary">B+</div>
+<div class="font-label-md text-label-md text-on-surface-variant">3.3 Pts</div>
+</div>
+<button aria-label="Edit Course" class="text-outline hover:text-primary transition-colors p-1">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span>
+</button>
+</div>
+</div>
+<!-- Course Item 3 -->
+<div class="bg-surface-container-lowest rounded-[16px] p-md border border-outline-variant shadow-level-1 flex items-center justify-between group hover:shadow-level-2 transition-shadow">
+<div class="flex-grow pr-sm">
+<h4 class="font-body-lg text-body-lg text-on-surface font-semibold mb-1">Software Engineering</h4>
+<span class="font-body-md text-body-md text-on-surface-variant">4 Credits</span>
+</div>
+<div class="flex items-center gap-gutter">
+<div class="text-right">
+<div class="font-headline-md text-headline-md text-primary">A</div>
+<div class="font-label-md text-label-md text-on-surface-variant">4.0 Pts</div>
+</div>
+<button aria-label="Edit Course" class="text-outline hover:text-primary transition-colors p-1">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span>
+</button>
+</div>
+</div>
+<!-- Course Item 4 (In Progress) -->
+<div class="bg-surface-container-lowest rounded-[16px] p-md border border-outline-variant shadow-level-1 flex items-center justify-between group hover:shadow-level-2 transition-shadow">
+<div class="flex-grow pr-sm">
+<h4 class="font-body-lg text-body-lg text-on-surface font-semibold mb-1">Database Systems</h4>
+<span class="font-body-md text-body-md text-on-surface-variant">4 Credits</span>
+</div>
+<div class="flex items-center gap-gutter">
+<div class="text-right">
+<span class="soft-pill px-3 py-1 rounded-full font-label-md text-label-md inline-block">In Progress</span>
+</div>
+<button aria-label="Edit Course" class="text-outline hover:text-primary transition-colors p-1">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span>
+</button>
+</div>
+</div>
+<!-- Course Item 5 -->
+<div class="bg-surface-container-lowest rounded-[16px] p-md border border-outline-variant shadow-level-1 flex items-center justify-between group hover:shadow-level-2 transition-shadow">
+<div class="flex-grow pr-sm">
+<h4 class="font-body-lg text-body-lg text-on-surface font-semibold mb-1">Islamic Studies</h4>
+<span class="font-body-md text-body-md text-on-surface-variant">1 Credit</span>
+</div>
+<div class="flex items-center gap-gutter">
+<div class="text-right">
+<div class="font-headline-md text-headline-md text-primary">A</div>
+<div class="font-label-md text-label-md text-on-surface-variant">4.0 Pts</div>
+</div>
+<button aria-label="Edit Course" class="text-outline hover:text-primary transition-colors p-1">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Add Course Button -->
+<div class="pt-sm pb-lg">
+<button class="w-full bg-primary text-on-primary rounded-xl py-3 px-4 font-title-lg text-title-lg flex items-center justify-center gap-2 shadow-level-1 hover:shadow-level-2 transition-shadow hover:-translate-y-0.5 active:translate-y-0 duration-200">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                Add Course
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-4 pb-safe bg-surface/80 backdrop-blur-md rounded-t-xl border-t border-outline-variant shadow-lg md:hidden">
+<!-- Home (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 w-16" href="#">
+<span class="material-symbols-outlined text-2xl mb-1" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<!-- Planner (Active - closest match to Semester Detail) -->
+<a class="flex flex-col items-center justify-center text-primary font-bold hover:opacity-80 scale-110 transition-transform duration-200 w-16" href="#">
+<span class="material-symbols-outlined text-2xl mb-1" data-icon="event_note" data-weight="fill" style="font-variation-settings: 'FILL' 1;">event_note</span>
+<span class="font-label-md text-label-md">Planner</span>
+</a>
+<!-- Trends (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 w-16" href="#">
+<span class="material-symbols-outlined text-2xl mb-1" data-icon="trending_up">trending_up</span>
+<span class="font-label-md text-label-md">Trends</span>
+</a>
+<!-- Settings (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 w-16" href="#">
+<span class="material-symbols-outlined text-2xl mb-1" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+</body></html>

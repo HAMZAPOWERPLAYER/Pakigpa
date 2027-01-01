@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>PakiGPA - Home</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#c3c0ff",
+                        "secondary": "#006b5f",
+                        "secondary-fixed-dim": "#3cddc7",
+                        "surface-dim": "#dcd8e5",
+                        "outline": "#777587",
+                        "tertiary-fixed": "#ffdbcc",
+                        "on-tertiary-fixed": "#351000",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#c7c4d8",
+                        "on-secondary-container": "#007165",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface": "#fcf8ff",
+                        "secondary-fixed": "#62fae3",
+                        "surface-variant": "#e4e1ee",
+                        "on-tertiary-container": "#ffd2be",
+                        "on-background": "#1b1b24",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#4d44e3",
+                        "inverse-primary": "#c3c0ff",
+                        "background": "#fcf8ff",
+                        "surface-container-high": "#eae6f4",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "surface-container-low": "#f5f2ff",
+                        "surface-container": "#f0ecf9",
+                        "surface-container-highest": "#e4e1ee",
+                        "primary-container": "#4f46e5",
+                        "on-primary-container": "#dad7ff",
+                        "inverse-surface": "#302f39",
+                        "tertiary-container": "#a44100",
+                        "primary": "#3525cd",
+                        "tertiary": "#7e3000",
+                        "inverse-on-surface": "#f3effc",
+                        "tertiary-fixed-dim": "#ffb695",
+                        "on-secondary-fixed-variant": "#005047",
+                        "on-secondary-fixed": "#00201c",
+                        "primary-fixed": "#e2dfff",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#fcf8ff",
+                        "on-tertiary-fixed-variant": "#7b2f00",
+                        "on-surface": "#1b1b24",
+                        "on-primary-fixed": "#0f0069",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#464555",
+                        "secondary-container": "#62fae3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "base": "4px",
+                        "container-margin": "20px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "lg": "24px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "title-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "numeric-stat": ["Inter"],
+                        "display": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "numeric-stat": ["48px", { "lineHeight": "1", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+                        "display": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+        .accent-gradient {
+            background: linear-gradient(135deg, #3525cd 0%, #4d44e3 100%);
+        }
+        .soft-shadow {
+            box-shadow: 0 4px 12px rgba(27, 27, 36, 0.05);
+        }
+        .elevated-shadow {
+            box-shadow: 0 8px 20px rgba(53, 37, 205, 0.15);
+        }
+        /* Hide scrollbar for cleaner UI */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        
+        /* SVG Ring Animation */
+        .progress-ring__circle {
+            transition: stroke-dashoffset 1s ease-in-out;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col pt-safe pb-24 font-body-md text-body-md">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-container-margin h-16 bg-surface/80 backdrop-blur-md shadow-sm hidden md:flex">
+<div class="flex items-center gap-sm cursor-pointer hover:bg-surface-variant/50 transition-colors rounded-full p-2">
+<span class="material-symbols-outlined text-primary" data-weight="fill" style="font-variation-settings: 'FILL' 1;">menu</span>
+</div>
+<div class="font-headline-md text-headline-md font-bold text-primary">EduGrade PK</div>
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full overflow-hidden border-2 border-primary-fixed-dim">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait headshot of a confident young South Asian student. The lighting is soft and flattering, creating a high-end corporate or academic profile look. The background is a subtle, out-of-focus light gray to maintain a modern, clean aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjzfhe1MQa63dRlN-_Hs0Qc7vLLOEasFL9GaMOl8h1VqrMtXembC8nF1yLQ4XtBLRQjQW6xk9FeqLrgOSC5hYRAIljqmyHCbK8B-jO6rX3_X9GU9KcTDD_klqyJjMXUWW0f0-spSIgSVWmelJ8y5psVB8FNy6klEB3JX1ixCp2IA1JfHXz_aaPuBls3BEjv1g2hVbwUY-EMVRyJ7lcKVe6qxiIVawyUc7HO3GDU3obXzRnw58Jl2YSgw"/>
+</div>
+</div>
+</header>
+<!-- Main Mobile Header (Visible only on mobile to match prompt constraints and design guidelines) -->
+<div class="px-container-margin pt-md pb-sm md:mt-16 md:hidden">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background">PakiGPA</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">BS Computer Science</p>
+</div>
+<!-- Main Content Area -->
+<main class="flex-1 px-container-margin max-w-[1200px] mx-auto w-full pb-xl">
+<!-- Hero Card (Bento/Glassmorphism style) -->
+<section class="mt-md mb-lg">
+<div class="accent-gradient rounded-[24px] p-lg text-on-primary relative overflow-hidden elevated-shadow">
+<!-- Decorative background elements -->
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-white opacity-5 rounded-full blur-2xl pointer-events-none"></div>
+<div class="absolute -bottom-12 -left-12 w-48 h-48 bg-secondary-fixed opacity-10 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex flex-col md:flex-row items-center md:items-start justify-between gap-lg relative z-10">
+<!-- CGPA Visualization -->
+<div class="flex flex-col items-center justify-center">
+<div class="relative w-40 h-40 flex items-center justify-center">
+<!-- SVG Ring -->
+<svg class="w-full h-full absolute inset-0" viewbox="0 0 120 120">
+<defs>
+<lineargradient id="ringGrad" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"></stop>
+<stop offset="100%" stop-color="#3cddc7" stop-opacity="0.9"></stop>
+</lineargradient>
+</defs>
+<!-- Background Track -->
+<circle cx="60" cy="60" fill="none" r="54" stroke="rgba(255,255,255,0.15)" stroke-width="8"></circle>
+<!-- Progress -->
+<circle class="progress-ring__circle" cx="60" cy="60" fill="none" r="54" stroke="url(#ringGrad)" stroke-dasharray="339.292" stroke-dashoffset="44.1" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="text-center flex flex-col items-center z-10">
+<span class="font-numeric-stat text-numeric-stat text-white block">3.47</span>
+<span class="font-label-md text-label-md text-primary-fixed uppercase tracking-widest mt-1">CGPA</span>
+</div>
+</div>
+<p class="mt-sm font-body-md text-body-md text-primary-fixed">58.5 credits earned</p>
+</div>
+<!-- Meta Information & Actions -->
+<div class="flex flex-col gap-md w-full md:w-auto">
+<div class="flex flex-wrap gap-sm justify-center md:justify-start">
+<!-- Degree Chip -->
+<div class="bg-white/10 backdrop-blur-md rounded-full px-4 py-2 flex items-center gap-2 border border-white/20">
+<span class="material-symbols-outlined text-[18px]">school</span>
+<span class="font-label-md text-label-md text-white">Bachelors</span>
+</div>
+<!-- Grading Scale Pill -->
+<div class="bg-white/10 backdrop-blur-md rounded-full px-4 py-2 flex items-center gap-2 border border-white/20">
+<span class="material-symbols-outlined text-[18px]">rule</span>
+<span class="font-label-md text-label-md text-white">Absolute (4.0)</span>
+</div>
+</div>
+<!-- Stats Row -->
+<div class="flex gap-sm justify-center md:justify-start mt-2">
+<div class="bg-black/20 rounded-lg px-4 py-3 text-center flex-1 md:flex-none md:min-w-[100px]">
+<span class="block font-title-lg text-title-lg text-white">4</span>
+<span class="block font-label-md text-label-md text-primary-fixed mt-1">Semesters</span>
+</div>
+<div class="bg-black/20 rounded-lg px-4 py-3 text-center flex-1 md:flex-none md:min-w-[100px]">
+<span class="block font-title-lg text-title-lg text-white">32</span>
+<span class="block font-label-md text-label-md text-primary-fixed mt-1">Courses</span>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex gap-sm mt-auto pt-sm justify-center md:justify-start w-full">
+<button class="flex-1 md:flex-none px-6 py-3 rounded-xl border border-white/30 text-white font-label-md text-label-md hover:bg-white/10 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                                Export PDF
+                            </button>
+<button class="flex-1 md:flex-none px-6 py-3 rounded-xl bg-white text-primary font-label-md text-label-md shadow-md hover:bg-surface-container-low transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-weight="fill" style="font-variation-settings: 'FILL' 1;">add</span>
+                                Add Semester
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Semesters List Section -->
+<section>
+<div class="flex justify-between items-center mb-md">
+<h2 class="font-title-lg text-title-lg text-on-background">Semesters</h2>
+<button class="text-primary font-label-md text-label-md hover:underline flex items-center">
+                    View All
+                    <span class="material-symbols-outlined text-[16px] ml-1">arrow_forward</span>
+</button>
+</div>
+<div class="flex flex-col gap-sm">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-md flex items-center justify-between soft-shadow hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex flex-col gap-xs">
+<div class="flex items-center gap-sm">
+<h3 class="font-title-lg text-title-lg text-on-background">Semester 4</h3>
+<span class="bg-secondary/10 text-secondary font-label-md text-label-md px-2 py-1 rounded-md">Spring 2025</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">book</span>
+                            16 Credits • In Progress
+                        </p>
+</div>
+<div class="flex items-center gap-md">
+<div class="text-right">
+<span class="block font-title-lg text-title-lg text-on-background font-bold">--</span>
+<span class="block font-label-md text-label-md text-on-surface-variant">GPA</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-md flex items-center justify-between soft-shadow hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex flex-col gap-xs">
+<div class="flex items-center gap-sm">
+<h3 class="font-title-lg text-title-lg text-on-background">Semester 3</h3>
+<span class="bg-surface-variant text-on-surface-variant font-label-md text-label-md px-2 py-1 rounded-md">Fall 2024</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">task_alt</span>
+                            18 Credits
+                        </p>
+</div>
+<div class="flex items-center gap-md">
+<div class="text-right">
+<span class="block font-title-lg text-title-lg text-primary font-bold">3.55</span>
+<span class="block font-label-md text-label-md text-on-surface-variant">GPA</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-md flex items-center justify-between soft-shadow hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex flex-col gap-xs">
+<div class="flex items-center gap-sm">
+<h3 class="font-title-lg text-title-lg text-on-background">Semester 2</h3>
+<span class="bg-surface-variant text-on-surface-variant font-label-md text-label-md px-2 py-1 rounded-md">Spring 2024</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">task_alt</span>
+                            15 Credits
+                        </p>
+</div>
+<div class="flex items-center gap-md">
+<div class="text-right">
+<span class="block font-title-lg text-title-lg text-on-background font-bold">3.62</span>
+<span class="block font-label-md text-label-md text-on-surface-variant">GPA</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-4 pb-safe bg-surface/80 backdrop-blur-md rounded-t-xl shadow-lg md:hidden">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center text-primary font-bold hover:opacity-80 transition-transform duration-200 scale-110" href="#">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-md text-label-md mt-1">Home</span>
+</a>
+<!-- Planner -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">event_note</span>
+<span class="font-label-md text-label-md mt-1">Planner</span>
+</a>
+<!-- Trends -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-label-md text-label-md mt-1">Trends</span>
+</a>
+<!-- Settings -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md mt-1">Settings</span>
+</a>
+</nav>
+<script>
+        // Simple script to trigger the SVG ring animation on load
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const circle = document.querySelector('.progress-ring__circle');
+                if(circle) {
+                    // Set to representing 3.47 out of 4.0 (approx 86.75%)
+                    // Total dasharray is 339.292. Offset = 339.292 * (1 - 0.8675) = 44.95
+                    circle.style.strokeDashoffset = '44.95';
+                }
+            }, 100);
+        });
+    </script>
+</body></html>

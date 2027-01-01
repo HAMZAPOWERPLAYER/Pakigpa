@@ -1,0 +1,12 @@
+node_modules/
+.expo/
+dist/
+web-build/
+coverage/
+*.log
+build*_meta.json
+build*_log.gz
+log_url.txt
+.DS_Store
+*.tsbuildinfo
+expo-env.d.ts

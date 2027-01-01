@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Grading Scales - EduGrade PK</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#c3c0ff",
+                        "secondary": "#006b5f",
+                        "secondary-fixed-dim": "#3cddc7",
+                        "surface-dim": "#dcd8e5",
+                        "outline": "#777587",
+                        "tertiary-fixed": "#ffdbcc",
+                        "on-tertiary-fixed": "#351000",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#c7c4d8",
+                        "on-secondary-container": "#007165",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface": "#fcf8ff",
+                        "secondary-fixed": "#62fae3",
+                        "surface-variant": "#e4e1ee",
+                        "on-tertiary-container": "#ffd2be",
+                        "on-background": "#1b1b24",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#4d44e3",
+                        "inverse-primary": "#c3c0ff",
+                        "background": "#fcf8ff",
+                        "surface-container-high": "#eae6f4",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "surface-container-low": "#f5f2ff",
+                        "surface-container": "#f0ecf9",
+                        "surface-container-highest": "#e4e1ee",
+                        "primary-container": "#4f46e5",
+                        "on-primary-container": "#dad7ff",
+                        "inverse-surface": "#302f39",
+                        "tertiary-container": "#a44100",
+                        "primary": "#3525cd",
+                        "tertiary": "#7e3000",
+                        "inverse-on-surface": "#f3effc",
+                        "tertiary-fixed-dim": "#ffb695",
+                        "on-secondary-fixed-variant": "#005047",
+                        "on-secondary-fixed": "#00201c",
+                        "primary-fixed": "#e2dfff",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#fcf8ff",
+                        "on-tertiary-fixed-variant": "#7b2f00",
+                        "on-surface": "#1b1b24",
+                        "on-primary-fixed": "#0f0069",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#464555",
+                        "secondary-container": "#62fae3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "base": "4px",
+                        "container-margin": "20px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "lg": "24px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "title-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "numeric-stat": ["Inter"],
+                        "display": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "numeric-stat": ["48px", { "lineHeight": "1", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+                        "display": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-filled {
+            font-variation-settings: 'FILL' 1;
+        }
+        /* Custom scrollbar for tables if needed */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #c7c4d8;
+            border-radius: 4px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen font-body-md text-body-md antialiased flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-container-margin h-16 bg-surface/80 backdrop-blur-md shadow-sm">
+<div class="flex items-center text-primary cursor-pointer hover:bg-surface-variant/50 transition-colors p-sm rounded-full">
+<span class="material-symbols-outlined">menu</span>
+</div>
+<div class="font-headline-md text-headline-md font-bold text-primary">EduGrade PK</div>
+<div class="flex items-center text-primary cursor-pointer hover:bg-surface-variant/50 transition-colors p-sm rounded-full">
+<span class="material-symbols-outlined">account_circle</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-24 pb-32 px-container-margin w-full max-w-[1200px] mx-auto flex flex-col gap-lg">
+<!-- Page Header -->
+<div class="flex flex-col gap-xs">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Grading Scales</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Manage how your performance translates to GPA.</p>
+</div>
+<!-- Info Banner -->
+<div class="bg-surface-container-low border border-outline-variant/50 rounded-xl p-md flex items-start gap-md shadow-sm">
+<span class="material-symbols-outlined text-primary mt-1">info</span>
+<p class="font-body-md text-body-md text-on-surface">
+<strong>The scale decides how grades map to points.</strong> Select the standard that matches your university's official transcript policy to ensure accurate cumulative calculations.
+            </p>
+</div>
+<!-- University Scales Section -->
+<section class="flex flex-col gap-md">
+<h2 class="font-title-lg text-title-lg text-on-surface border-b border-outline-variant/30 pb-sm">University Standards</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+<!-- HEC 4.0 Card (Expanded State) -->
+<div class="bg-surface border border-outline-variant rounded-xl shadow-sm overflow-hidden flex flex-col transition-all duration-300 ring-2 ring-primary/20">
+<button class="w-full flex items-center justify-between p-md hover:bg-surface-variant/30 transition-colors text-left" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.chevron').classList.toggle('rotate-180')">
+<div class="flex flex-col gap-xs">
+<div class="flex items-center gap-sm">
+<span class="font-title-lg text-title-lg text-on-surface">HEC 4.0</span>
+<span class="bg-secondary-container text-on-secondary-container px-sm py-[2px] rounded-full font-label-md text-label-md flex items-center gap-[2px]">
+<span class="material-symbols-outlined text-[14px] icon-filled">check_circle</span> In use
+                                </span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant">Standard National Scale</span>
+</div>
+<span class="material-symbols-outlined chevron transition-transform duration-200 rotate-180 text-outline">expand_more</span>
+</button>
+<!-- Expanded Content (Table) -->
+<div class="px-md pb-md">
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant/50 overflow-x-auto custom-scrollbar">
+<table class="w-full text-left font-body-md text-body-md min-w-[250px]">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant border-b border-outline-variant/50">
+<th class="py-sm px-sm font-label-md text-label-md font-semibold">Letter</th>
+<th class="py-sm px-sm font-label-md text-label-md font-semibold">Points</th>
+<th class="py-sm px-sm font-label-md text-label-md font-semibold text-right">Marks band</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-outline-variant/30 last:border-0 hover:bg-surface-variant/20 transition-colors">
+<td class="py-sm px-sm font-title-lg text-title-lg text-primary">A</td>
+<td class="py-sm px-sm text-on-surface font-semibold">4.00</td>
+<td class="py-sm px-sm text-on-surface-variant text-right">85 - 100</td>
+</tr>
+<tr class="border-b border-outline-variant/30 last:border-0 hover:bg-surface-variant/20 transition-colors">
+<td class="py-sm px-sm font-title-lg text-title-lg text-on-surface">A-</td>
+<td class="py-sm px-sm text-on-surface font-semibold">3.66</td>
+<td class="py-sm px-sm text-on-surface-variant text-right">80 - 84</td>
+</tr>
+<tr class="border-b border-outline-variant/30 last:border-0 hover:bg-surface-variant/20 transition-colors">
+<td class="py-sm px-sm font-title-lg text-title-lg text-on-surface">B+</td>
+<td class="py-sm px-sm text-on-surface font-semibold">3.33</td>
+<td class="py-sm px-sm text-on-surface-variant text-right">75 - 79</td>
+</tr>
+<tr class="border-b border-outline-variant/30 last:border-0 hover:bg-surface-variant/20 transition-colors">
+<td class="py-sm px-sm font-title-lg text-title-lg text-on-surface">B</td>
+<td class="py-sm px-sm text-on-surface font-semibold">3.00</td>
+<td class="py-sm px-sm text-on-surface-variant text-right">71 - 74</td>
+</tr>
+<tr class="last:border-0 hover:bg-surface-variant/20 transition-colors">
+<td class="py-sm px-sm font-body-md text-body-md text-outline italic" colspan="3">... 5 more tiers</td>
+</tr>
+</tbody>
+</table>
+</div>
+<button class="mt-sm w-full py-sm rounded-lg border border-outline-variant text-primary font-label-md text-label-md hover:bg-surface-variant/50 transition-colors">
+                            Edit marks range
+                        </button>
+</div>
+</div>
+<!-- FAST-NUCES Card (Collapsed) -->
+<div class="bg-surface border border-outline-variant rounded-xl shadow-sm overflow-hidden flex flex-col transition-all duration-300">
+<button class="w-full flex items-center justify-between p-md hover:bg-surface-variant/30 transition-colors text-left" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.chevron').classList.toggle('rotate-180')">
+<div class="flex flex-col gap-xs">
+<span class="font-title-lg text-title-lg text-on-surface">FAST-NUCES</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Absolute Grading (Classic)</span>
+</div>
+<span class="material-symbols-outlined chevron transition-transform duration-200 text-outline">expand_more</span>
+</button>
+<!-- Collapsed Content Area -->
+<div class="hidden px-md pb-md">
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant/50 p-sm text-center text-on-surface-variant font-body-md text-body-md">
+                            Scale details would appear here.
+                        </div>
+<button class="mt-sm w-full py-sm rounded-lg bg-surface-variant/50 text-on-surface font-label-md text-label-md hover:bg-surface-variant transition-colors">
+                            Set as active scale
+                        </button>
+</div>
+</div>
+<!-- COMSATS Card (Collapsed) -->
+<div class="bg-surface border border-outline-variant rounded-xl shadow-sm overflow-hidden flex flex-col transition-all duration-300">
+<button class="w-full flex items-center justify-between p-md hover:bg-surface-variant/30 transition-colors text-left" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.chevron').classList.toggle('rotate-180')">
+<div class="flex flex-col gap-xs">
+<span class="font-title-lg text-title-lg text-on-surface">COMSATS</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Relative &amp; Absolute Hybrid</span>
+</div>
+<span class="material-symbols-outlined chevron transition-transform duration-200 text-outline">expand_more</span>
+</button>
+<div class="hidden px-md pb-md">
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant/50 p-sm text-center text-on-surface-variant font-body-md text-body-md">
+                            Scale details would appear here.
+                        </div>
+<button class="mt-sm w-full py-sm rounded-lg bg-surface-variant/50 text-on-surface font-label-md text-label-md hover:bg-surface-variant transition-colors">
+                            Set as active scale
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Custom Scales Section (Empty State) -->
+<section class="flex flex-col gap-md mt-sm">
+<h2 class="font-title-lg text-title-lg text-on-surface border-b border-outline-variant/30 pb-sm">My custom scales</h2>
+<div class="border border-dashed border-outline-variant rounded-xl p-xl flex flex-col items-center justify-center gap-md bg-surface-container-lowest shadow-sm">
+<div class="h-16 w-16 rounded-full bg-surface-container-high flex items-center justify-center mb-xs">
+<span class="material-symbols-outlined text-[32px] text-outline">build</span>
+</div>
+<div class="text-center max-w-sm">
+<h3 class="font-title-lg text-title-lg text-on-surface">No custom scales yet</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">If your department uses a unique curve or grading logic, you can map it out here.</p>
+</div>
+<button class="mt-sm bg-primary text-on-primary font-label-md text-label-md px-lg py-3 rounded-xl hover:bg-primary/90 transition-all shadow-[0_4px_12px_rgba(53,37,205,0.2)] hover:shadow-[0_8px_20px_rgba(53,37,205,0.3)] hover:-translate-y-0.5 flex items-center gap-sm">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                    Build a custom scale
+                </button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-4 pb-safe bg-surface/80 backdrop-blur-md border-t border-outline-variant shadow-lg rounded-t-xl">
+<!-- Home (Inactive) -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity w-16 gap-1">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</button>
+<!-- Planner (Inactive) -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity w-16 gap-1">
+<span class="material-symbols-outlined text-[24px]">event_note</span>
+<span class="font-label-md text-label-md">Planner</span>
+</button>
+<!-- Trends (Inactive) -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity w-16 gap-1">
+<span class="material-symbols-outlined text-[24px]">trending_up</span>
+<span class="font-label-md text-label-md">Trends</span>
+</button>
+<!-- Settings (Active) -->
+<button class="flex flex-col items-center justify-center text-primary font-bold hover:opacity-80 scale-110 transition-transform duration-200 w-16 gap-1">
+<div class="px-sm py-1 bg-primary-fixed rounded-full flex items-center justify-center mb-[2px]">
+<span class="material-symbols-outlined text-[24px] icon-filled">settings</span>
+</div>
+<span class="font-label-md text-label-md">Settings</span>
+</button>
+</nav>
+</body></html>

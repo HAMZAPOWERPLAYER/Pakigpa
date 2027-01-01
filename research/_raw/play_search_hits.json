@@ -1,0 +1,162 @@
+{
+ "powerschool mobile": [
+  "com.powerschool.portal",
+  "com.powerschool.sfng",
+  "com.schoology.app",
+  "com.pearson.pss.psuapp",
+  "com.sungard.efea",
+  "com.crowdcompass.appneczfIUdVq",
+  "com.schoolmessenger.recipient",
+  "com.schoolmessenger.RNInfocenter"
+ ],
+ "infinite campus student": [
+  "com.infinitecampus.student.campusportalhybrid",
+  "com.infinitecampus.parent.campusportalhybrid",
+  "com.parentsquare.studentsquare",
+  "com.infinitecampus.mobilepayments",
+  "ai.szl.mobileapp",
+  "com.moshbit.studo",
+  "com.classdojo.android",
+  "com.eab.se"
+ ],
+ "gradepro grades gpa": [
+  "app.gradepro.mobile_app",
+  "com.srujan.up_grade_app",
+  "com.gradetracker.jguttromson.graderelease",
+  "com.NightDreamGames.Grade.ly",
+  "com.zpszjs.gardepro.mobile",
+  "com.romandc.gradecorner",
+  "com.zipgradellc.android.zipgrade",
+  "com.powerschool.portal"
+ ],
+ "my study life": [
+  "com.virblue.mystudylife",
+  "daldev.android.gradehelper",
+  "com.studysmarter",
+  "com.barebonesdev.powerplanner",
+  "com.studocu.app",
+  "study.thea.www.twa",
+  "com.swazerlab.schoolplanner",
+  "com.moshbit.studo"
+ ],
+ "istudiez pro": [
+  "app.to.sdcard.pro",
+  "com.todoist",
+  "ro.hubproedus",
+  "com.effezient.app",
+  "com.google.android.calendar",
+  "com.hyperfocusacademy.adhdeasydo",
+  "com.google.android.apps.bard",
+  "com.anthropic.claude"
+ ],
+ "egenda homework": [
+  "com.barebonesdev.powerplanner",
+  "daldev.android.gradehelper",
+  "com.myhomeowork",
+  "com.virblue.mystudylife",
+  "com.swazerlab.schoolplanner",
+  "ai.studdy.app.android",
+  "com.masterapps.school.planner.diary",
+  "com.copilotcrm.android.rplyye"
+ ],
+ "grades grade calculator gpa plutonium": [
+  "advc.calc.easygpacalculator",
+  "com.GPA_Grading",
+  "com.gpacalc.shannirmala.gpacalculator",
+  "com.gsaprod.gradecalculator",
+  "com.GPACalculator.uom_gpa_calculator",
+  "com.ala.gpacalculation",
+  "com.gpa.SoharCollege",
+  "tech.ravindu.rlwtech.gpa_calculator"
+ ],
+ "gradeway hac": [
+  "com.srujan.up_grade_app",
+  "com.powerschool.portal",
+  "com.gradetracker.jguttromson.graderelease",
+  "com.classdojo.android",
+  "com.education.android.h.intelligence",
+  "com.NightDreamGames.Grade.ly",
+  "com.romandc.gradecorner",
+  "org.collegeboard.pivot"
+ ],
+ "gradeview infinite campus": [
+  "com.infinitecampus.parent.campusportalhybrid",
+  "com.infinitecampus.student.campusportalhybrid",
+  "com.infinitecampus.mobilepayments",
+  "com.edupoint.studentvue",
+  "com.parentsquare.psapp",
+  "com.srujan.up_grade_app",
+  "edu.uti.m",
+  "com.parentsquare.studentsquare"
+ ],
+ "vtu cgpa calculator": [
+  "com.vtusync.markmate",
+  "com.sneha.vtusgpaandcgpacalculator",
+  "com.saiankit.cgpacalculator",
+  "com.chtechgiant.ch_cgpa_sgpa_calculator",
+  "in.anreddy.gpa.calculator",
+  "com.srijen.cgpa_calculator",
+  "com.maazinex.pakistani_gpa_calculator",
+  "com.learn24bd.ucgpa"
+ ],
+ "anna university gpa calculator": [
+  "com.prince.annauniv.cgpacalc",
+  "com.ashwinsi.GPA_CGPA_Calculator",
+  "com.maazinex.pakistani_gpa_calculator",
+  "advc.calc.easygpacalculator",
+  "com.learn24bd.ucgpa",
+  "com.bracecoder.aucgpa",
+  "com.GPA_Grading",
+  "com.ala.gpacalculation"
+ ],
+ "aktu sgpa cgpa calculator": [
+  "in.anreddy.gpa.calculator",
+  "com.chtechgiant.ch_cgpa_sgpa_calculator",
+  "com.saiankit.cgpacalculator",
+  "com.maazinex.pakistani_gpa_calculator",
+  "com.bhuvanesh.sist_cgpa",
+  "my.adj.cgpa",
+  "com.sneha.vtusgpaandcgpacalculator",
+  "com.ashwinsi.GPA_CGPA_Calculator"
+ ],
+ "jntuh cgpa": [
+  "com.dhethi.jntuhconnect",
+  "com.techyour.jntuhupdates",
+  "com.pavitech.jntuh_results",
+  "com.mani.jntuh",
+  "com.jntufastupdates",
+  "com.gpacal.jntuhgpacalculator",
+  "com.jntuh.books",
+  "com.bhuvanesh.sist_cgpa"
+ ],
+ "srm gpa calculator": [
+  "com.gadgetspidy.srmgpacalculator",
+  "appinventor.ai_samakbrothers.SRM_GPA_Calculator",
+  "com.maazinex.pakistani_gpa_calculator",
+  "com.ashwinsi.GPA_CGPA_Calculator",
+  "advc.calc.easygpacalculator",
+  "com.cpgacalculators",
+  "com.ala.gpacalculation",
+  "com.cgpacalculator.gradecalculator.gpacalculator.gradepoint"
+ ],
+ "moodle grades": [
+  "com.moodle.moodlemobile",
+  "com.moodle.ncsu",
+  "com.srujan.up_grade_app",
+  "my.grades.app",
+  "it.unipd.moodledidattica",
+  "com.moodle.workplace",
+  "com.moodle.mygbsapp",
+  "com.NightDreamGames.Grade.ly"
+ ],
+ "classify planner": [
+  "com.principal.classify",
+  "io.unorderly.structured",
+  "super.planner.todolist.task.reminder",
+  "com.virblue.mystudylife",
+  "daldev.android.gradehelper",
+  "com.microsoft.planner",
+  "com.techind.classify",
+  "com.bordio.bordio"
+ ]
+}

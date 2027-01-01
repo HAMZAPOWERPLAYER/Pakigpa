@@ -1,0 +1,37 @@
+# PakiGPA CI — every push/PR runs the full production gate:
+# install → typecheck (strict) → unit tests → android bundle export
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Node 22+ is required for the built-in `node:sqlite` module used by the
+      # database/restore test double. Expo SDK 54 supports Node 20.19+ / 22+.
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci || npm install --no-audit --no-fund
+
+      - name: Pre-release audit
+        run: npm run audit
+
+      - name: Typecheck (strict, zero errors)
+        run: npx tsc --noEmit
+
+      - name: Unit tests
+        run: npx jest --ci --silent
+
+      - name: Bundle (expo export android)
+        run: npx expo export --platform android --max-workers 2

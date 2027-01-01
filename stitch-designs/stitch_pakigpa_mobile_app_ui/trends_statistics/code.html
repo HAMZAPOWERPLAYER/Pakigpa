@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>EduGrade PK - Trends</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-fixed-dim": "#c3c0ff",
+                        "secondary": "#006b5f",
+                        "secondary-fixed-dim": "#3cddc7",
+                        "surface-dim": "#dcd8e5",
+                        "outline": "#777587",
+                        "tertiary-fixed": "#ffdbcc",
+                        "on-tertiary-fixed": "#351000",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#c7c4d8",
+                        "on-secondary-container": "#007165",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface": "#fcf8ff",
+                        "secondary-fixed": "#62fae3",
+                        "surface-variant": "#e4e1ee",
+                        "on-tertiary-container": "#ffd2be",
+                        "on-background": "#1b1b24",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#4d44e3",
+                        "inverse-primary": "#c3c0ff",
+                        "background": "#fcf8ff",
+                        "surface-container-high": "#eae6f4",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "surface-container-low": "#f5f2ff",
+                        "surface-container": "#f0ecf9",
+                        "surface-container-highest": "#e4e1ee",
+                        "primary-container": "#4f46e5",
+                        "on-primary-container": "#dad7ff",
+                        "inverse-surface": "#302f39",
+                        "tertiary-container": "#a44100",
+                        "primary": "#3525cd",
+                        "tertiary": "#7e3000",
+                        "inverse-on-surface": "#f3effc",
+                        "tertiary-fixed-dim": "#ffb695",
+                        "on-secondary-fixed-variant": "#005047",
+                        "on-secondary-fixed": "#00201c",
+                        "primary-fixed": "#e2dfff",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#fcf8ff",
+                        "on-tertiary-fixed-variant": "#7b2f00",
+                        "on-surface": "#1b1b24",
+                        "on-primary-fixed": "#0f0069",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#464555",
+                        "secondary-container": "#62fae3"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        xs: "4px",
+                        base: "4px",
+                        "container-margin": "20px",
+                        md: "16px",
+                        sm: "8px",
+                        gutter: "16px",
+                        lg: "24px",
+                        xl: "32px"
+                    },
+                    fontFamily: {
+                        "title-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "numeric-stat": ["Inter"],
+                        "display": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    fontSize: {
+                        "title-lg": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+                        "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+                        "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+                        "numeric-stat": ["48px", { lineHeight: "1", letterSpacing: "-0.03em", fontWeight: "700" }],
+                        "display": ["40px", { lineHeight: "48px", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "600" }],
+                        "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "headline-lg-mobile": ["24px", { lineHeight: "32px", fontWeight: "700" }],
+                        "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .custom-chart-area {
+            fill: url(#gradientArea);
+            opacity: 0.1;
+        }
+        .custom-chart-line {
+            fill: none;
+            stroke: url(#gradientStroke);
+            stroke-width: 3;
+            stroke-linecap: round;
+        }
+        .pb-safe {
+            padding-bottom: env(safe-area-inset-bottom, 20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-container-margin h-16 bg-surface/80 backdrop-blur-md bg-surface shadow-sm">
+<button class="text-primary hover:bg-surface-variant/50 transition-colors p-sm rounded-full flex items-center justify-center active:scale-95 duration-100">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">EduGrade PK</h1>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant hover:bg-surface-variant/50 transition-colors active:scale-95 duration-100 cursor-pointer">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A small, circular profile picture of a young professional in a light mode setting. The person has a friendly expression, soft natural lighting. Minimalist academic style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_40wp020olR4qgjQ0zEh4B56euHRhiYtm9NELUg2GUV6edLMMcnoBiTZqBhdVBJEO2DHaKSR3TLKMHvXXK7mh-H_IfrY_9T2WCRxNkwjsdFfIadGGM_gOUowUA3o9ImbLXeDHJCsyX6F03TQp3uGAKwh5yUor9RoZmIQtFlEZwDgpRtAXEZvQ4fLvEEhwAUM3caN8QwDI_OUG3PZJkTgV17Xuey4Sh8xuyX63baf4U6VB6M0zxrVJMQ"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-[1200px] mx-auto pt-24 px-container-margin pb-[100px] md:pb-lg flex flex-col gap-lg">
+<!-- Header -->
+<section class="flex flex-col gap-sm">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-background">Academic Trends</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Track your CGPA progress across semesters.</p>
+</section>
+<!-- Stats Row -->
+<section class="grid grid-cols-2 md:grid-cols-3 gap-md">
+<!-- CGPA -->
+<div class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-md shadow-sm relative overflow-hidden group">
+<div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex items-center gap-xs text-on-surface-variant mb-sm">
+<span class="material-symbols-outlined text-[16px]">school</span>
+<span class="font-label-md text-label-md">Current CGPA</span>
+</div>
+<div class="font-numeric-stat text-numeric-stat text-primary">3.48</div>
+</div>
+<!-- Total Credits -->
+<div class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-md shadow-sm relative overflow-hidden group">
+<div class="absolute inset-0 bg-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex items-center gap-xs text-on-surface-variant mb-sm">
+<span class="material-symbols-outlined text-[16px]">menu_book</span>
+<span class="font-label-md text-label-md">Total Credits</span>
+</div>
+<div class="font-numeric-stat text-numeric-stat text-on-background">84</div>
+</div>
+<!-- Best GPA -->
+<div class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-md shadow-sm relative overflow-hidden group col-span-2 md:col-span-1">
+<div class="absolute inset-0 bg-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex items-center gap-xs text-on-surface-variant mb-sm">
+<span class="material-symbols-outlined text-[16px]">workspace_premium</span>
+<span class="font-label-md text-label-md">Best Semester</span>
+</div>
+<div class="flex items-end gap-sm">
+<div class="font-numeric-stat text-numeric-stat text-secondary">3.82</div>
+<div class="font-body-md text-body-md text-on-surface-variant mb-sm">Sem 4</div>
+</div>
+</div>
+</section>
+<!-- Chart Section -->
+<section class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl shadow-sm p-md md:p-lg flex flex-col gap-md">
+<div class="flex justify-between items-center">
+<h3 class="font-title-lg text-title-lg text-on-background">Performance History</h3>
+<button class="bg-primary-fixed-dim/20 text-primary px-sm py-xs rounded-full font-label-md text-label-md flex items-center gap-xs hover:bg-primary-fixed-dim/40 transition-colors">
+<span class="material-symbols-outlined text-[14px]">calendar_month</span>
+                    All Time
+                </button>
+</div>
+<div class="relative w-full h-[250px] md:h-[300px] mt-sm">
+<!-- SVG Chart -->
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 100 100">
+<defs>
+<lineargradient id="gradientStroke" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#3525cd"></stop> <!-- primary -->
+<stop offset="100%" stop-color="#006b5f"></stop> <!-- secondary -->
+</lineargradient>
+<lineargradient id="gradientArea" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#3525cd" stop-opacity="0.8"></stop>
+<stop offset="100%" stop-color="#fcf8ff" stop-opacity="0"></stop> <!-- background -->
+</lineargradient>
+</defs>
+<!-- Gridlines (Y-axis: 1.0, 2.0, 3.0, 4.0 mapped to 100 to 0) -->
+<!-- Note: assuming 0 = 4.0 GPA, 100 = 0.0 GPA for SVG coordinates. 
+                         Let's map Y: 4.0 -> 0%, 3.0 -> 25%, 2.0 -> 50%, 1.0 -> 75%, 0.0 -> 100% -->
+<line stroke="#e4e1ee" stroke-dasharray="2 2" stroke-width="0.5" x1="0" x2="100" y1="0" y2="0"></line> <!-- 4.0 -->
+<line stroke="#e4e1ee" stroke-dasharray="2 2" stroke-width="0.5" x1="0" x2="100" y1="25" y2="25"></line> <!-- 3.0 -->
+<line stroke="#e4e1ee" stroke-dasharray="2 2" stroke-width="0.5" x1="0" x2="100" y1="50" y2="50"></line> <!-- 2.0 -->
+<line stroke="#e4e1ee" stroke-dasharray="2 2" stroke-width="0.5" x1="0" x2="100" y1="75" y2="75"></line> <!-- 1.0 -->
+<!-- Data points (Sem 1 to 6): 2.8, 3.1, 3.4, 3.82, 3.5, 3.62 -->
+<!-- Map to Y: (4 - val) * 25 -->
+<!-- Y values: 30, 22.5, 15, 4.5, 12.5, 9.5 -->
+<!-- X values (0 to 100): 0, 20, 40, 60, 80, 100 -->
+<!-- Area Fill -->
+<path class="custom-chart-area" d="M0,100 L0,30 C10,30 10,22.5 20,22.5 C30,22.5 30,15 40,15 C50,15 50,4.5 60,4.5 C70,4.5 70,12.5 80,12.5 C90,12.5 90,9.5 100,9.5 L100,100 Z"></path>
+<!-- Line -->
+<path class="custom-chart-line" d="M0,30 C10,30 10,22.5 20,22.5 C30,22.5 30,15 40,15 C50,15 50,4.5 60,4.5 C70,4.5 70,12.5 80,12.5 C90,12.5 90,9.5 100,9.5" vector-effect="non-scaling-stroke"></path>
+<!-- Points -->
+<circle cx="0" cy="30" fill="#ffffff" r="1.5" stroke="#3525cd" stroke-width="0.5" vector-effect="non-scaling-stroke"></circle>
+<circle cx="20" cy="22.5" fill="#ffffff" r="1.5" stroke="#3525cd" stroke-width="0.5" vector-effect="non-scaling-stroke"></circle>
+<circle cx="40" cy="15" fill="#ffffff" r="1.5" stroke="#3525cd" stroke-width="0.5" vector-effect="non-scaling-stroke"></circle>
+<circle cx="60" cy="4.5" fill="#ffffff" r="1.5" stroke="#3525cd" stroke-width="0.5" vector-effect="non-scaling-stroke"></circle>
+<circle cx="80" cy="12.5" fill="#ffffff" r="1.5" stroke="#006b5f" stroke-width="0.5" vector-effect="non-scaling-stroke"></circle>
+<!-- Active Point (Sem 6) -->
+<circle cx="100" cy="9.5" fill="#3525cd" r="2.5" stroke="#ffffff" stroke-width="1" vector-effect="non-scaling-stroke"></circle>
+</svg>
+<!-- Y-Axis Labels -->
+<div class="absolute top-[-10px] left-[-30px] h-full flex flex-col justify-between font-label-md text-label-md text-on-surface-variant" style="height: 100%;">
+<span>4.0</span>
+<span>3.0</span>
+<span>2.0</span>
+<span>1.0</span>
+<span class="opacity-0">0.0</span>
+</div>
+<!-- Active Tooltip -->
+<div class="absolute right-0 top-[0%] -translate-y-full bg-on-background text-surface-container-lowest px-sm py-xs rounded-lg font-label-md text-label-md shadow-lg pointer-events-none mb-sm z-10 flex flex-col items-center">
+<span class="font-bold">3.62</span>
+<span class="text-surface-variant opacity-80 text-[10px]">Semester 6</span>
+<div class="absolute bottom-[-4px] w-2 h-2 bg-on-background rotate-45"></div>
+</div>
+</div>
+<!-- X-Axis Labels -->
+<div class="flex justify-between w-full font-label-md text-label-md text-on-surface-variant mt-sm">
+<span>S1</span>
+<span>S2</span>
+<span>S3</span>
+<span>S4</span>
+<span>S5</span>
+<span class="text-primary font-bold">S6</span>
+</div>
+</section>
+<!-- Semester Breakdown List -->
+<section class="flex flex-col gap-sm">
+<h3 class="font-title-lg text-title-lg text-on-background mb-xs">Semester Breakdown</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Semester 6 -->
+<div class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-md flex items-center justify-between hover:bg-surface-container transition-colors cursor-pointer group">
+<div class="flex flex-col gap-xs">
+<span class="font-headline-md text-headline-md text-on-background text-[18px]">Semester 6</span>
+<div class="flex gap-sm">
+<span class="bg-secondary-fixed/20 text-on-secondary-container px-2 py-0.5 rounded-full font-label-md text-[10px]">Spring 2024</span>
+<span class="text-on-surface-variant font-label-md text-[11px]">15 Credits</span>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<span class="font-title-lg text-title-lg text-secondary">3.62</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<!-- Semester 5 -->
+<div class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-md flex items-center justify-between hover:bg-surface-container transition-colors cursor-pointer group">
+<div class="flex flex-col gap-xs">
+<span class="font-headline-md text-headline-md text-on-background text-[18px]">Semester 5</span>
+<div class="flex gap-sm">
+<span class="bg-secondary-fixed/20 text-on-secondary-container px-2 py-0.5 rounded-full font-label-md text-[10px]">Fall 2023</span>
+<span class="text-on-surface-variant font-label-md text-[11px]">18 Credits</span>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<span class="font-title-lg text-title-lg text-secondary">3.50</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<!-- Semester 4 -->
+<div class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-md flex items-center justify-between hover:bg-surface-container transition-colors cursor-pointer group">
+<div class="flex flex-col gap-xs">
+<span class="font-headline-md text-headline-md text-on-background text-[18px]">Semester 4</span>
+<div class="flex gap-sm">
+<span class="bg-primary-fixed-dim/30 text-on-primary-container px-2 py-0.5 rounded-full font-label-md text-[10px]">Spring 2023</span>
+<span class="text-on-surface-variant font-label-md text-[11px]">16 Credits</span>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<span class="font-title-lg text-title-lg text-secondary font-bold flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">stars</span>
+                            3.82
+                        </span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<!-- Semester 3 -->
+<div class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-md flex items-center justify-between hover:bg-surface-container transition-colors cursor-pointer group">
+<div class="flex flex-col gap-xs">
+<span class="font-headline-md text-headline-md text-on-background text-[18px]">Semester 3</span>
+<div class="flex gap-sm">
+<span class="bg-primary-fixed-dim/30 text-on-primary-container px-2 py-0.5 rounded-full font-label-md text-[10px]">Fall 2022</span>
+<span class="text-on-surface-variant font-label-md text-[11px]">17 Credits</span>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<span class="font-title-lg text-title-lg text-primary">3.40</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<!-- Mobile only Nav -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-4 pb-safe bg-surface/80 backdrop-blur-md rounded-t-xl shadow-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity w-16 h-full gap-1" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity w-16 h-full gap-1" href="#">
+<span class="material-symbols-outlined" data-icon="event_note">event_note</span>
+<span class="font-label-md text-label-md">Planner</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary font-bold hover:opacity-80 scale-110 transition-transform duration-200 w-16 h-full gap-1" href="#">
+<span class="material-symbols-outlined" data-icon="trending_up" data-weight="fill" style="font-variation-settings: 'FILL' 1;">trending_up</span>
+<span class="font-label-md text-label-md">Trends</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity w-16 h-full gap-1" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+</body></html>

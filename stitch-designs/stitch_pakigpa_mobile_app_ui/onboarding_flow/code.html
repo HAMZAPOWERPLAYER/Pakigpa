@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>EduGrade PK - Onboarding</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#c3c0ff",
+                        "secondary": "#006b5f",
+                        "secondary-fixed-dim": "#3cddc7",
+                        "surface-dim": "#dcd8e5",
+                        "outline": "#777587",
+                        "tertiary-fixed": "#ffdbcc",
+                        "on-tertiary-fixed": "#351000",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#c7c4d8",
+                        "on-secondary-container": "#007165",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface": "#fcf8ff",
+                        "secondary-fixed": "#62fae3",
+                        "surface-variant": "#e4e1ee",
+                        "on-tertiary-container": "#ffd2be",
+                        "on-background": "#1b1b24",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#4d44e3",
+                        "inverse-primary": "#c3c0ff",
+                        "background": "#fcf8ff",
+                        "surface-container-high": "#eae6f4",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "surface-container-low": "#f5f2ff",
+                        "surface-container": "#f0ecf9",
+                        "surface-container-highest": "#e4e1ee",
+                        "primary-container": "#4f46e5",
+                        "on-primary-container": "#dad7ff",
+                        "inverse-surface": "#302f39",
+                        "tertiary-container": "#a44100",
+                        "primary": "#3525cd",
+                        "tertiary": "#7e3000",
+                        "inverse-on-surface": "#f3effc",
+                        "tertiary-fixed-dim": "#ffb695",
+                        "on-secondary-fixed-variant": "#005047",
+                        "on-secondary-fixed": "#00201c",
+                        "primary-fixed": "#e2dfff",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#fcf8ff",
+                        "on-tertiary-fixed-variant": "#7b2f00",
+                        "on-surface": "#1b1b24",
+                        "on-primary-fixed": "#0f0069",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#464555",
+                        "secondary-container": "#62fae3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "base": "4px",
+                        "container-margin": "20px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "lg": "24px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "title-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "numeric-stat": ["Inter"],
+                        "display": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "numeric-stat": ["48px", { "lineHeight": "1", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+                        "display": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        .radio-card-input:checked + .radio-card-content {
+            border-color: #3525cd;
+            background-color: #f5f2ff;
+        }
+        .radio-card-input:checked + .radio-card-content .radio-check {
+            opacity: 1;
+        }
+        
+        /* Smooth scrolling container for the steps */
+        .snap-container {
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+            height: 100dvh;
+        }
+        .snap-section {
+            scroll-snap-align: start;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-hidden">
+<!-- Main Container - Mobile First -->
+<main class="w-full max-w-[390px] mx-auto bg-surface snap-container hide-scrollbar relative h-[100dvh] shadow-2xl overflow-x-hidden" id="onboarding-container">
+<!-- Top App Bar (Minimal for Onboarding) -->
+<header class="fixed top-0 w-full max-w-[390px] z-50 flex justify-between items-center px-container-margin h-16 bg-surface/80 backdrop-blur-md">
+<span class="font-headline-md text-headline-md font-bold text-primary">EduGrade PK</span>
+</header>
+<!-- Step 1: Welcome -->
+<section class="snap-section pt-16 px-container-margin pb-lg flex flex-col justify-center items-center relative" id="step-1">
+<div class="flex-1 flex flex-col items-center justify-center w-full max-w-sm">
+<!-- Decorative Hero Icon -->
+<div class="w-24 h-24 rounded-full bg-gradient-to-br from-primary to-secondary-fixed flex items-center justify-center shadow-lg mb-xl animate-pulse">
+<span class="material-symbols-outlined text-[48px] text-white" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-center text-on-surface mb-md">
+                    Track your CGPA.<br/>Nothing else.
+                </h1>
+<p class="font-body-lg text-body-lg text-center text-on-surface-variant max-w-xs">
+                    No login, no internet, no ads. Your data stays securely on your phone.
+                </p>
+</div>
+<div class="w-full pb-xl">
+<button class="w-full bg-primary text-on-primary font-title-lg text-title-lg py-md rounded-[12px] shadow-md hover:bg-primary/90 transition-all active:scale-95 flex justify-center items-center gap-2" onclick="scrollToStep('step-2')">
+                    Continue
+                    <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- Step 2: Grading Scale -->
+<section class="snap-section pt-16 px-container-margin pb-lg flex flex-col relative bg-surface-container-low" id="step-2">
+<div class="mt-md mb-lg">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-sm">Select Your University</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Choose your grading scale to get started.</p>
+</div>
+<!-- Scrollable list of options -->
+<div class="flex-1 overflow-y-auto hide-scrollbar pb-24">
+<div class="flex flex-col gap-sm">
+<!-- Radio Card 1 -->
+<label class="relative cursor-pointer group">
+<input checked="" class="peer sr-only radio-card-input" name="grading_scale" type="radio" value="hec"/>
+<div class="radio-card-content p-md rounded-[16px] border border-outline-variant bg-surface transition-all duration-200 hover:shadow-sm">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">HEC 4.0 Standard</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Default grading scale</p>
+</div>
+<span class="material-symbols-outlined text-primary opacity-0 radio-check transition-opacity" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</label>
+<!-- Radio Card 2 -->
+<label class="relative cursor-pointer group">
+<input class="peer sr-only radio-card-input" name="grading_scale" type="radio" value="fast"/>
+<div class="radio-card-content p-md rounded-[16px] border border-outline-variant bg-surface transition-all duration-200 hover:shadow-sm">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">FAST-NUCES</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Absolute grading</p>
+</div>
+<span class="material-symbols-outlined text-primary opacity-0 radio-check transition-opacity" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</label>
+<!-- Radio Card 3 -->
+<label class="relative cursor-pointer group">
+<input class="peer sr-only radio-card-input" name="grading_scale" type="radio" value="nust"/>
+<div class="radio-card-content p-md rounded-[16px] border border-outline-variant bg-surface transition-all duration-200 hover:shadow-sm">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">NUST</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Relative grading</p>
+</div>
+<span class="material-symbols-outlined text-primary opacity-0 radio-check transition-opacity" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</label>
+<!-- Radio Card 4 -->
+<label class="relative cursor-pointer group">
+<input class="peer sr-only radio-card-input" name="grading_scale" type="radio" value="comsats"/>
+<div class="radio-card-content p-md rounded-[16px] border border-outline-variant bg-surface transition-all duration-200 hover:shadow-sm">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">COMSATS</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Standard scale</p>
+</div>
+<span class="material-symbols-outlined text-primary opacity-0 radio-check transition-opacity" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</label>
+<!-- Radio Card 5 -->
+<label class="relative cursor-pointer group">
+<input class="peer sr-only radio-card-input" name="grading_scale" type="radio" value="lums"/>
+<div class="radio-card-content p-md rounded-[16px] border border-outline-variant bg-surface transition-all duration-200 hover:shadow-sm">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">LUMS</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Relative grading</p>
+</div>
+<span class="material-symbols-outlined text-primary opacity-0 radio-check transition-opacity" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</label>
+</div>
+</div>
+<!-- Sticky Bottom Action -->
+<div class="absolute bottom-0 left-0 w-full p-container-margin bg-gradient-to-t from-surface-container-low via-surface-container-low to-transparent">
+<div class="flex gap-sm">
+<button class="w-14 h-14 rounded-[12px] bg-surface border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-variant transition-colors active:scale-95 shrink-0" onclick="scrollToStep('step-1')">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<button class="flex-1 bg-primary text-on-primary font-title-lg text-title-lg py-md rounded-[12px] shadow-md hover:bg-primary/90 transition-all active:scale-95 flex justify-center items-center gap-2" onclick="scrollToStep('step-3')">
+                        Next
+                        <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Step 3: Terms & Finish -->
+<section class="snap-section pt-16 px-container-margin pb-lg flex flex-col justify-between relative bg-surface" id="step-3">
+<div class="mt-md mb-lg">
+<button class="mb-lg w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface hover:bg-surface-variant transition-colors active:scale-95" onclick="scrollToStep('step-2')">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-sm">Almost there</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-xl">Review the terms before we set up your local workspace.</p>
+<div class="p-md rounded-[16px] bg-surface-container-low border border-outline-variant">
+<div class="flex items-start gap-md">
+<span class="material-symbols-outlined text-primary mt-1" data-icon="lock" style="font-variation-settings: 'FILL' 1;">lock</span>
+<div>
+<h4 class="font-title-lg text-title-lg text-on-surface mb-1">Local Storage Only</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">We don't collect, store, or transmit your academic data. Everything stays on this device.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="w-full pb-xl">
+<label class="flex items-center gap-sm mb-lg cursor-pointer">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary bg-surface transition-colors" id="terms-checkbox" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">I accept the <a class="text-primary underline" href="#">Terms</a> &amp; <a class="text-primary underline" href="#">Privacy Policy</a></span>
+</label>
+<button class="w-full bg-surface-variant text-on-surface-variant font-title-lg text-title-lg py-md rounded-[12px] shadow-sm transition-all flex justify-center items-center gap-2 cursor-not-allowed opacity-70" disabled="" id="get-started-btn">
+                    Get Started
+                    <span class="material-symbols-outlined" data-icon="rocket_launch">rocket_launch</span>
+</button>
+</div>
+</section>
+</main>
+<script>
+        function scrollToStep(stepId) {
+            const container = document.getElementById('onboarding-container');
+            const step = document.getElementById(stepId);
+            container.scrollTo({
+                top: step.offsetTop,
+                behavior: 'smooth'
+            });
+        }
+
+        // Handle terms checkbox logic
+        const termsCheckbox = document.getElementById('terms-checkbox');
+        const getStartedBtn = document.getElementById('get-started-btn');
+
+        termsCheckbox.addEventListener('change', function() {
+            if (this.checked) {
+                getStartedBtn.classList.remove('bg-surface-variant', 'text-on-surface-variant', 'cursor-not-allowed', 'opacity-70');
+                getStartedBtn.classList.add('bg-primary', 'text-on-primary', 'shadow-md', 'hover:bg-primary/90', 'active:scale-95');
+                getStartedBtn.removeAttribute('disabled');
+            } else {
+                getStartedBtn.classList.add('bg-surface-variant', 'text-on-surface-variant', 'cursor-not-allowed', 'opacity-70');
+                getStartedBtn.classList.remove('bg-primary', 'text-on-primary', 'shadow-md', 'hover:bg-primary/90', 'active:scale-95');
+                getStartedBtn.setAttribute('disabled', 'true');
+            }
+        });
+
+        // Add visual feedback to get started button
+        getStartedBtn.addEventListener('click', function() {
+            if (!this.disabled) {
+                this.innerHTML = '<span class="material-symbols-outlined animate-spin" data-icon="progress_activity">progress_activity</span> Setting up...';
+                // Simulate navigation away from onboarding
+                setTimeout(() => {
+                    alert('Onboarding complete! Navigating to dashboard...');
+                }, 800);
+            }
+        });
+    </script>
+</body></html>
