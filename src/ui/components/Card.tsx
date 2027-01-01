@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, View, ViewStyle, StyleProp } from 'react-native';
+import { StyleSheet, Text, View, type ViewStyle, type StyleProp } from 'react-native';
 import { useTheme } from '@/hooks/useTheme';
 
 interface CardProps {
@@ -9,13 +9,15 @@ interface CardProps {
   accessibilityLabel?: string;
   /** Applies the elevation/shadow system (light mode only). */
   elevated?: boolean;
+  testID?: string;
 }
 
-export function Card({ children, style, accessibilityLabel, elevated = false }: CardProps) {
+export function Card({ children, style, accessibilityLabel, elevated = false, testID }: CardProps) {
   const theme = useTheme();
   return (
     <View
       accessibilityLabel={accessibilityLabel}
+      testID={testID}
       style={[
         styles.card,
         { backgroundColor: theme.colors.card, borderColor: theme.colors.cardBorder },
@@ -37,7 +39,10 @@ export function SectionTitle({ title, action }: SectionTitleProps) {
   const theme = useTheme();
   return (
     <View style={styles.sectionRow}>
-      <Text style={[styles.sectionText, { color: theme.colors.textPrimary, fontFamily: theme.fonts.semiBold }]}>
+      <Text
+        style={[styles.sectionText, { color: theme.colors.textPrimary, fontFamily: theme.fonts.semiBold }]}
+        accessibilityRole="header"
+      >
         {title}
       </Text>
       {action}
@@ -70,12 +75,22 @@ export function StatChip({ label, value, tone = 'default' }: StatChipProps) {
 
   return (
     <View
-      style={[styles.chip, { backgroundColor: theme.colors.inputBg }]}
+      style={[styles.chip, { backgroundColor: theme.colors.surfaceMuted }]}
       accessibilityRole="text"
       accessibilityLabel={`${label}: ${value}`}
     >
-      <Text style={[styles.chipValue, { color, fontFamily: theme.fonts.bold }]}>{value}</Text>
-      <Text style={[styles.chipLabel, { color: theme.colors.textTertiary, fontFamily: theme.fonts.medium }]}>
+      <Text
+        style={[styles.chipValue, { color, fontFamily: theme.fonts.bold }]}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.7}
+      >
+        {value}
+      </Text>
+      <Text
+        style={[styles.chipLabel, { color: theme.colors.textSecondary, fontFamily: theme.fonts.medium }]}
+        numberOfLines={1}
+      >
         {label}
       </Text>
     </View>
@@ -95,9 +110,11 @@ const styles = StyleSheet.create({
     marginTop: 24,
     marginBottom: 10,
     paddingHorizontal: 4,
+    gap: 12,
   },
   sectionText: {
     fontSize: 16,
+    flexShrink: 1,
   },
   chip: {
     borderRadius: 12,
@@ -112,6 +129,7 @@ const styles = StyleSheet.create({
   },
   chipLabel: {
     fontSize: 11,
+    lineHeight: 15,
     marginTop: 2,
   },
 });

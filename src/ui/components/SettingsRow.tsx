@@ -10,10 +10,11 @@ interface SettingsRowProps {
   onPress: () => void;
   danger?: boolean;
   sublabel?: string;
+  testID?: string;
 }
 
 /** Settings list row with icon, label and chevron. 44pt+ touch target. */
-export function SettingsRow({ label, icon, onPress, danger = false, sublabel }: SettingsRowProps) {
+export function SettingsRow({ label, icon, onPress, danger = false, sublabel, testID }: SettingsRowProps) {
   const theme = useTheme();
   return (
     <Pressable
@@ -22,11 +23,17 @@ export function SettingsRow({ label, icon, onPress, danger = false, sublabel }: 
         onPress();
       }}
       accessibilityRole="button"
-      accessibilityLabel={label}
+      accessibilityLabel={sublabel ? `${label}. ${sublabel}` : label}
+      testID={testID}
       style={({ pressed }) => [styles.row, { opacity: pressed ? 0.7 : 1 }]}
     >
       {icon ? (
-        <View style={[styles.iconWrap, { backgroundColor: danger ? theme.colors.dangerSoft : theme.colors.accentSoft }]}>
+        <View
+          style={[
+            styles.iconWrap,
+            { backgroundColor: danger ? theme.colors.dangerSoft : theme.colors.accentSoft },
+          ]}
+        >
           {icon}
         </View>
       ) : null}
@@ -34,18 +41,25 @@ export function SettingsRow({ label, icon, onPress, danger = false, sublabel }: 
         <Text
           style={[
             styles.label,
-            { color: danger ? theme.colors.danger : theme.colors.textPrimary, fontFamily: theme.fonts.medium },
+            {
+              color: danger ? theme.colors.danger : theme.colors.textPrimary,
+              fontFamily: theme.fonts.medium,
+            },
           ]}
+          numberOfLines={2}
         >
           {label}
         </Text>
         {sublabel ? (
-          <Text style={[styles.sublabel, { color: theme.colors.textTertiary, fontFamily: theme.fonts.regular }]} numberOfLines={1}>
+          <Text
+            style={[styles.sublabel, { color: theme.colors.textSecondary, fontFamily: theme.fonts.regular }]}
+            numberOfLines={2}
+          >
             {sublabel}
           </Text>
         ) : null}
       </View>
-      <ChevronRight size={16} color={theme.colors.textTertiary} />
+      <ChevronRight size={18} color={theme.colors.textSecondary} />
     </Pressable>
   );
 }
@@ -55,11 +69,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     minHeight: 52,
-    paddingVertical: 6,
+    paddingVertical: 8,
+    borderRadius: 12,
   },
   iconWrap: {
-    width: 34,
-    height: 34,
+    width: 36,
+    height: 36,
     borderRadius: 10,
     alignItems: 'center',
     justifyContent: 'center',
@@ -67,12 +82,16 @@ const styles = StyleSheet.create({
   },
   labels: {
     flex: 1,
+    minWidth: 0,
+    paddingRight: 8,
   },
   label: {
     fontSize: 15,
+    lineHeight: 21,
   },
   sublabel: {
-    fontSize: 12,
-    marginTop: 1,
+    fontSize: 12.5,
+    lineHeight: 18,
+    marginTop: 2,
   },
 });

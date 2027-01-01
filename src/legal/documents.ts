@@ -3,7 +3,7 @@
  * Last updated date is centralized here so both screens stay in sync.
  */
 
-export const LEGAL_LAST_UPDATED = '31 December 2026';
+export const LEGAL_LAST_UPDATED = '1 January 2027';
 
 export const TERMS_OF_SERVICE_MD = `
 # Terms & Conditions
@@ -44,7 +44,7 @@ No paid premium feature or subscription is offered in the current version. If a 
 - Refunds are subject to the **standard refund policy of Google Play / Apple**, not to any separate refund policy of ours. No partial refunds will be issued for partially used subscription periods.
 - Premium features are licensed to you, non-transferably, for use on devices associated with your platform account.
 
-The current version is free to use and displays no advertisements. Future versions, starting with Android, may display banner advertisements served by third-party advertising partners such as Unity Ads, as described in the Privacy Policy. The Privacy Policy will be updated before ads are enabled. Any advertising is separate from paid features and does not change the terms above.
+The current version is free to use and contains no advertising SDK. Future Android versions may add banner advertisements served by third-party advertising partners such as Unity Ads, but only after the Privacy Policy and in-app disclosures are updated, as described in the Privacy Policy. Any advertising is separate from paid features and does not change the terms above.
 
 ## 6. Prohibited Use
 
@@ -96,7 +96,7 @@ PakiGPA is a local-first GPA/CGPA calculator. This Privacy Policy explains what 
 - **No account is required.** We do not operate a backend server that stores your academic records.
 - **Your academic data is stored locally on your device.** Programs, semesters, courses, grades, credit hours, custom grading scales, and settings are kept in local storage on your device.
 - **Your academic data leaves your device only when you choose.** This happens if you export or share a backup or transcript yourself, or through your device's operating-system or platform backup if you have one enabled.
-- **No advertising is shown in the current version.** Future versions, including ad-supported Android releases, may display banner advertisements served by third-party advertising partners such as Unity Ads. Those partners may collect limited device and ad-interaction data as described in Section 4.
+- **The current build contains no advertising SDK and no usage analytics.** Future Android versions may add banner advertisements served by third-party advertising partners such as Unity Ads, and this Policy will be updated before that happens. If ads are added, those partners may collect limited device and ad-interaction data as described in Section 4.
 
 ## 2. Data Collection
 
@@ -111,7 +111,7 @@ PakiGPA is built using third-party platform and open-source components (such as 
 
 ## 4. Advertising (Future Ad-Supported Versions)
 
-PakiGPA does not currently display advertisements. This Privacy Policy is intended to cover future ad-supported versions as well.
+The current build ships without an advertising SDK. This section explains how advertising would work if it is added in a future release, and this Privacy Policy is written to cover those future ad-supported versions as well.
 
 If advertising is enabled in a future version, it is planned initially for Android only. Ad-supported versions may display banner advertisements served by third-party advertising partners, including **Unity Ads** (Unity Technologies). Interstitial and rewarded ads are not part of the current plan, and the iOS version does not include advertising configuration. If these plans change, this Privacy Policy will be updated before the change takes effect.
 

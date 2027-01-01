@@ -25,7 +25,10 @@ export function TermBadge({ term }: { term: string }) {
       accessibilityRole="text"
       accessibilityLabel={`Term ${term}`}
     >
-      <Text style={[styles.text, { color: theme.colors.secondary, fontFamily: theme.fonts.medium }]} numberOfLines={1}>
+      <Text
+        style={[styles.text, { color: theme.colors.secondaryStrong, fontFamily: theme.fonts.semiBold }]}
+        numberOfLines={1}
+      >
         {season ?? term}
       </Text>
     </View>
@@ -36,11 +39,12 @@ const styles = StyleSheet.create({
   badge: {
     borderRadius: 999,
     paddingHorizontal: 10,
-    paddingVertical: 3,
+    paddingVertical: 4,
     alignSelf: 'flex-start',
-    maxWidth: 120,
+    maxWidth: 150,
   },
   text: {
-    fontSize: 12,
+    fontSize: 11.5,
+    lineHeight: 15,
   },
 });

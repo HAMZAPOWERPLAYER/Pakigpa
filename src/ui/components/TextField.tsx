@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, TextInput, TextInputProps, View, ViewStyle } from 'react-native';
+import { StyleSheet, Text, TextInput, View, type TextInputProps, type ViewStyle } from 'react-native';
 import { useTheme } from '@/hooks/useTheme';
 
 interface TextFieldProps extends TextInputProps {
@@ -26,14 +26,15 @@ export function TextField({ label, error, helper, containerStyle, style, ...inpu
         </Text>
       ) : null}
       <TextInput
-        placeholderTextColor={theme.colors.textTertiary}
-        accessibilityLabel={label}
+        placeholderTextColor={theme.colors.textSecondary}
+        accessibilityLabel={label ?? inputProps.accessibilityLabel}
+        accessibilityHint={hasError ? error ?? undefined : helper ?? undefined}
         {...inputProps}
         style={[
           styles.input,
           {
             backgroundColor: theme.colors.inputBg,
-            borderColor: hasError ? theme.colors.danger : theme.colors.cardBorder,
+            borderColor: hasError ? theme.colors.danger : theme.colors.borderStrong,
             color: theme.colors.textPrimary,
             fontFamily: theme.fonts.regular,
           },
@@ -48,7 +49,7 @@ export function TextField({ label, error, helper, containerStyle, style, ...inpu
           {error}
         </Text>
       ) : helper ? (
-        <Text style={[styles.helper, { color: theme.colors.textTertiary, fontFamily: theme.fonts.regular }]}>
+        <Text style={[styles.helper, { color: theme.colors.textSecondary, fontFamily: theme.fonts.regular }]}>
           {helper}
         </Text>
       ) : null}
@@ -59,6 +60,7 @@ export function TextField({ label, error, helper, containerStyle, style, ...inpu
 const styles = StyleSheet.create({
   label: {
     fontSize: 13,
+    lineHeight: 18,
     marginBottom: 6,
   },
   input: {
@@ -66,14 +68,17 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 12,
     paddingHorizontal: 14,
+    paddingVertical: 12,
     fontSize: 15,
   },
   error: {
     fontSize: 12,
+    lineHeight: 17,
     marginTop: 6,
   },
   helper: {
     fontSize: 12,
+    lineHeight: 17,
     marginTop: 6,
   },
 });

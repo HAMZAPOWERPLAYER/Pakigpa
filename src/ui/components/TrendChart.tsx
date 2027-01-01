@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Pressable, StyleSheet, Text, View, useWindowDimensions, type LayoutChangeEvent } from 'react-native';
 import Svg, { Circle, Defs, Line, LinearGradient as SvgGradient, Path, Stop, Text as SvgText } from 'react-native-svg';
 import Animated, {
   useAnimatedProps,
@@ -8,7 +8,7 @@ import Animated, {
   Easing,
 } from 'react-native-reanimated';
 import { useTheme } from '@/hooks/useTheme';
-import { palette } from '@/lib/theme';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 const AnimatedPath = Animated.createAnimatedComponent(Path);
 
@@ -16,7 +16,7 @@ interface TrendChartProps {
   /** GPA per semester in chronological order. */
   points: readonly (readonly [label: string, gpa: number])[];
   height?: number;
-  /** Maximum GPA supported by the active grading scale (default 4). */
+  /** Maximum GPA supported by the active grading scale (default 4 fallback). */
   maxPoints?: number;
 }
 
@@ -47,64 +47,82 @@ function smoothPath(pts: readonly Pt[]): string {
   return d;
 }
 
+const PAD_L = 34;
+const PAD_R = 16;
+const PAD_T = 18;
+const PAD_B = 30;
+
 /**
  * Designer-grade GPA trend: smooth bezier curve with gradient area fill,
- * animated draw-in, scale-aware 0..maxPoints axis, and tappable dots with a
- * tooltip. Pure react-native-svg — no chart library, fully theme-aware.
+ * animated draw-in (disabled under reduced motion), scale-aware
+ * 0..maxPoints axis, and tappable dots with a tooltip. Pure
+ * react-native-svg — no chart library, fully theme-aware.
  */
 export function TrendChart({ points, height = 220, maxPoints = 4 }: TrendChartProps) {
   const theme = useTheme();
+  const reducedMotion = useReducedMotion();
   const { width: windowWidth } = useWindowDimensions();
-  const chartWidth = Math.max(240, windowWidth - 32 - 32);
+  const fallbackWidth = Math.max(240, windowWidth - 64);
+  const [measuredWidth, setMeasuredWidth] = useState<number | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
 
-  const padL = 34;
-  const padR = 16;
-  const padT = 18;
-  const padB = 30;
-  const innerW = chartWidth - padL - padR;
-  const innerH = height - padT - padB;
+  const chartWidth = measuredWidth ?? fallbackWidth;
+
+  const onLayout = React.useCallback((event: LayoutChangeEvent) => {
+    const width = event.nativeEvent.layout.width;
+    if (Number.isFinite(width) && width > 0) {
+      setMeasuredWidth((prev) => (prev === null || Math.abs(prev - width) > 0.5 ? width : prev));
+    }
+  }, []);
+
+  const innerW = chartWidth - PAD_L - PAD_R;
+  const innerH = height - PAD_T - PAD_B;
   const safeMax = Number.isFinite(maxPoints) && maxPoints > 0 ? maxPoints : 4;
 
   const layout = useMemo(() => {
     const n = points.length;
     const pts: Pt[] = points.map(([, gpa], i) => ({
-      x: padL + (n === 1 ? innerW / 2 : (i / (n - 1)) * innerW),
-      y: padT + (1 - Math.max(0, Math.min(1, gpa / safeMax))) * innerH,
+      x: PAD_L + (n === 1 ? innerW / 2 : (i / (n - 1)) * innerW),
+      y: PAD_T + (1 - Math.max(0, Math.min(1, gpa / safeMax))) * innerH,
     }));
     const line = smoothPath(pts);
     const last = pts[pts.length - 1];
     const area =
       pts.length > 0 && last
-        ? `${line} L ${last.x.toFixed(2)} ${(padT + innerH).toFixed(2)} L ${padL} ${(padT + innerH).toFixed(2)} Z`
+        ? `${line} L ${last.x.toFixed(2)} ${(PAD_T + innerH).toFixed(2)} L ${PAD_L} ${(PAD_T + innerH).toFixed(2)} Z`
         : '';
     const labels = points.map(([label]) => (label.length > 8 ? `${label.slice(0, 7)}…` : label));
     return { pts, line, area, labels };
-  }, [points, innerW, innerH, padL, padT, safeMax]);
+  }, [points, innerW, innerH, safeMax]);
 
-  const drawProgress = useSharedValue(0);
+  const drawProgress = useSharedValue(reducedMotion ? 1 : 0);
   useEffect(() => {
+    if (reducedMotion) {
+      drawProgress.value = 1;
+      return;
+    }
     drawProgress.value = 0;
     drawProgress.value = withTiming(1, { duration: 1100, easing: Easing.out(Easing.cubic) });
-  }, [drawProgress, layout.line]);
+  }, [drawProgress, layout.line, reducedMotion]);
 
   const animatedLineProps = useAnimatedProps(() => ({
     strokeDashoffset: 4000 * (1 - drawProgress.value),
   }));
 
   const gridValues = [1, 2, 3, 4].map((i) => (safeMax * i) / 4);
-  const lineColor = theme.isDark ? '#7C74F2' : palette.indigo500;
+  const lineColor = theme.colors.chartLine;
+  const areaEndColor = theme.colors.chartPoint;
   const dotStroke = theme.colors.card;
 
   if (points.length === 0) return null;
 
   return (
-    <View style={styles.wrap}>
+    <View style={styles.wrap} onLayout={onLayout}>
       <Svg width={chartWidth} height={height} accessibilityElementsHidden>
         <Defs>
           <SvgGradient id="trendLine" x1="0%" y1="0%" x2="100%" y2="0%">
             <Stop offset="0%" stopColor={lineColor} />
-            <Stop offset="100%" stopColor={palette.teal400} />
+            <Stop offset="100%" stopColor={areaEndColor} />
           </SvgGradient>
           <SvgGradient id="trendArea" x1="0%" y1="0%" x2="0%" y2="100%">
             <Stop offset="0%" stopColor={lineColor} stopOpacity={0.22} />
@@ -114,29 +132,29 @@ export function TrendChart({ points, height = 220, maxPoints = 4 }: TrendChartPr
 
         {/* gridlines */}
         {gridValues.map((v) => {
-          const y = padT + (1 - v / safeMax) * innerH;
+          const y = PAD_T + (1 - v / safeMax) * innerH;
           return (
             <Line
-              key={v}
-              x1={padL}
-              x2={chartWidth - padR}
+              key={`grid-${v}`}
+              x1={PAD_L}
+              x2={chartWidth - PAD_R}
               y1={y}
               y2={y}
-              stroke={theme.colors.cardBorder}
+              stroke={theme.colors.chartGrid}
               strokeWidth={1}
               strokeDasharray="3 5"
             />
           );
         })}
         {gridValues.map((v) => {
-          const y = padT + (1 - v / safeMax) * innerH;
+          const y = PAD_T + (1 - v / safeMax) * innerH;
           return (
             <SvgText
               key={`lbl-${v}`}
-              x={padL - 8}
+              x={PAD_L - 8}
               y={y + 3}
-              fill={theme.colors.textTertiary}
-              fontSize={9}
+              fill={theme.colors.textSecondary}
+              fontSize={10}
               textAnchor="end"
               fontFamily={theme.fonts.medium}
             >
@@ -184,8 +202,8 @@ export function TrendChart({ points, height = 220, maxPoints = 4 }: TrendChartPr
               key={`x-${i}`}
               x={p.x}
               y={height - 8}
-              fill={theme.colors.textTertiary}
-              fontSize={9}
+              fill={theme.colors.textSecondary}
+              fontSize={10}
               textAnchor="middle"
               fontFamily={theme.fonts.medium}
             >
@@ -205,35 +223,42 @@ export function TrendChart({ points, height = 220, maxPoints = 4 }: TrendChartPr
               key={`touch-${i}`}
               onPress={() => setSelected((prev) => (prev === i ? null : i))}
               accessibilityRole="button"
-              accessibilityLabel={`${points[i]?.[0] ?? ''}: GPA ${gpa.toFixed(2)}`}
+              accessibilityLabel={`${points[i]?.[0] ?? ''}: GPA ${gpa.toFixed(2)}. Tap for details.`}
               style={[styles.touchDot, { left: p.x, top: p.y }]}
             />
           );
         })}
-        {selected !== null ? (
-          (() => {
-            const p = layout.pts[selected];
-            const item = points[selected];
-            if (!p || !item) return null;
-            const [label, gpa] = item;
-            const tooltipLeft = Math.max(54, Math.min(chartWidth - 54, p.x));
-            return (
-              <View
-                pointerEvents="none"
-                style={[styles.tooltip, { left: tooltipLeft - 54, top: Math.max(2, p.y - 52) }]}
-              >
-                <Text style={[styles.tooltipName, { fontFamily: theme.fonts.semiBold }]} numberOfLines={1}>
-                  {label}
-                </Text>
-                <Text style={[styles.tooltipGpa, { fontFamily: theme.fonts.bold }]}>{gpa.toFixed(2)}</Text>
-              </View>
-            );
-          })()
-        ) : null}
+        {selected !== null
+          ? (() => {
+              const p = layout.pts[selected];
+              const item = points[selected];
+              if (!p || !item) return null;
+              const [label, gpa] = item;
+              const tooltipLeft = Math.max(54, Math.min(chartWidth - 54, p.x));
+              return (
+                <View
+                  pointerEvents="none"
+                  style={[styles.tooltip, { left: tooltipLeft - 54, top: Math.max(2, p.y - 52) }]}
+                >
+                  <Text
+                    style={[styles.tooltipName, { fontFamily: theme.fonts.semiBold }]}
+                    numberOfLines={1}
+                  >
+                    {label}
+                  </Text>
+                  <Text style={[styles.tooltipGpa, { fontFamily: theme.fonts.bold }]}>
+                    {gpa.toFixed(2)}
+                  </Text>
+                </View>
+              );
+            })()
+          : null}
       </View>
 
-      <Text style={[styles.note, { color: theme.colors.textTertiary, fontFamily: theme.fonts.regular }]}>
-        Fixed 0–{safeMax.toFixed(1)} scale · tap a point for details
+      <Text
+        style={[styles.note, { color: theme.colors.textSecondary, fontFamily: theme.fonts.regular }]}
+      >
+        {`Fixed 0–${safeMax.toFixed(1)} scale · tap a point for details`}
       </Text>
     </View>
   );
@@ -242,6 +267,7 @@ export function TrendChart({ points, height = 220, maxPoints = 4 }: TrendChartPr
 const styles = StyleSheet.create({
   wrap: {
     alignItems: 'center',
+    width: '100%',
   },
   touchLayer: {
     position: 'absolute',
@@ -251,6 +277,7 @@ const styles = StyleSheet.create({
     left: 0,
   },
   touchDot: {
+    position: 'absolute',
     width: 40,
     height: 40,
     marginLeft: -20,
@@ -264,20 +291,22 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     paddingHorizontal: 8,
     alignItems: 'center',
-    backgroundColor: 'rgba(30, 30, 46, 0.92)',
+    backgroundColor: 'rgba(25, 24, 42, 0.94)',
   },
   tooltipName: {
-    color: '#F5F5F7',
+    color: '#F4F3FA',
     fontSize: 10,
   },
   tooltipGpa: {
     color: '#FFFFFF',
     fontSize: 15,
     marginTop: 1,
+    fontVariant: ['tabular-nums'],
   },
   note: {
     fontSize: 11,
-    marginTop: 2,
+    lineHeight: 16,
+    marginTop: 4,
     alignSelf: 'flex-start',
   },
 });

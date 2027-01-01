@@ -54,18 +54,18 @@ export function buildTranscriptHtml(
       <head>
         <meta charset="utf-8" />
         <style>
-          body { font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1E1E2E; padding: 28px; }
-          h1 { color: #4F46E5; font-size: 22px; margin: 0 0 4px; }
+          body { font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #19182A; padding: 28px; }
+          h1 { color: #5142D9; font-size: 22px; margin: 0 0 4px; }
           h3 { font-size: 15px; margin: 22px 0 6px; }
-          .sub { color: #8B8C97; font-size: 12px; margin: 0 0 6px; }
-          .summary { background: #FAF9F6; border: 1px solid #ECEAE4; border-radius: 10px; padding: 12px 16px; margin: 14px 0; }
+          .sub { color: #5E5F73; font-size: 12px; margin: 0 0 6px; }
+          .summary { background: #F0EFF8; border: 1px solid #E7E6F0; border-radius: 10px; padding: 12px 16px; margin: 14px 0; }
           table { width: 100%; border-collapse: collapse; font-size: 12px; }
-          th { text-align: left; border-bottom: 2px solid #4F46E5; padding: 6px 8px; color: #4F46E5; }
-          td { border-bottom: 1px solid #ECEAE4; padding: 6px 8px; }
+          th { text-align: left; border-bottom: 2px solid #5142D9; padding: 6px 8px; color: #5142D9; }
+          td { border-bottom: 1px solid #E7E6F0; padding: 6px 8px; }
           .num { text-align: right; }
-          .empty { color: #8B8C97; text-align: center; }
+          .empty { color: #5E5F73; text-align: center; }
           .gpa { font-size: 12px; color: #55565F; }
-          .foot { margin-top: 28px; font-size: 10px; color: #8B8C97; line-height: 1.5; }
+          .foot { margin-top: 28px; font-size: 10px; color: #5E5F73; line-height: 1.5; }
         </style>
       </head>
       <body>

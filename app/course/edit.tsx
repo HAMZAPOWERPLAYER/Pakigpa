@@ -1,10 +1,20 @@
 import React, { useCallback, useMemo, useState } from 'react';
-import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  Alert,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { BookOpen, Trash2 } from 'lucide-react-native';
+import { BookOpen, Percent, Trash2, Type } from 'lucide-react-native';
 import { Screen } from '@/ui/components/Screen';
 import { Header } from '@/ui/components/Header';
 import { Button } from '@/ui/components/Button';
+import { Card } from '@/ui/components/Card';
 import { TextField } from '@/ui/components/TextField';
 import { GradePicker } from '@/ui/components/GradePicker';
 import { EmptyState } from '@/ui/components/EmptyState';
@@ -181,38 +191,73 @@ export default function CourseEditorScreen() {
   return (
     <Screen noAnimation>
       <Header title={existing ? 'Edit Course' : 'Add Course'} subtitle={semesterName} />
-      <View style={styles.body}>
-        <TextField
-          label="Course name"
-          value={name}
-          onChangeText={(t) => {
-            setName(t);
-            if (fieldErrors.name) setFieldErrors((p) => ({ ...p, name: undefined }));
-          }}
-          placeholder="e.g. Programming Fundamentals"
-          maxLength={120}
-          accessibilityLabel="Course name"
-          error={fieldErrors.name}
-          autoFocus={!existing}
-        />
-        <View style={styles.creditRow}>
-          <TextField
-            label="Credit hours"
-            value={creditText}
-            onChangeText={(t) => {
-              setCreditText(t);
-              if (fieldErrors.creditHours) setFieldErrors((p) => ({ ...p, creditHours: undefined }));
-            }}
-            keyboardType="decimal-pad"
-            placeholder="e.g. 3"
-            accessibilityLabel="Credit hours"
-            error={fieldErrors.creditHours}
-            helper="Supports fractions like 0.75 or 1.5"
-            style={styles.creditField}
-          />
-          <View style={styles.modeToggle} accessibilityRole="radiogroup" accessibilityLabel="Grade entry mode">
-            <Text style={[styles.modeLabel, { color: theme.colors.textSecondary, fontFamily: theme.fonts.medium }]}>Entry mode</Text>
-            <View style={styles.modeButtons}>
+      <KeyboardAvoidingView
+        style={styles.flex}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
+        <ScrollView
+          contentContainerStyle={styles.scrollContent}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="interactive"
+          showsVerticalScrollIndicator={false}
+        >
+          {/* ---------- Course details ---------- */}
+          <Card style={styles.sectionCard}>
+            <Text
+              style={[styles.sectionTitle, { color: theme.colors.textPrimary, fontFamily: theme.fonts.bold }]}
+              accessibilityRole="header"
+            >
+              Course details
+            </Text>
+            <TextField
+              label="Course name"
+              value={name}
+              onChangeText={(t) => {
+                setName(t);
+                if (fieldErrors.name) setFieldErrors((p) => ({ ...p, name: undefined }));
+              }}
+              placeholder="e.g. Programming Fundamentals"
+              maxLength={120}
+              accessibilityLabel="Course name"
+              error={fieldErrors.name}
+              autoFocus={!existing}
+            />
+            <TextField
+              label="Credit hours"
+              value={creditText}
+              onChangeText={(t) => {
+                setCreditText(t);
+                if (fieldErrors.creditHours) setFieldErrors((p) => ({ ...p, creditHours: undefined }));
+              }}
+              keyboardType="decimal-pad"
+              placeholder="e.g. 3"
+              accessibilityLabel="Credit hours"
+              error={fieldErrors.creditHours}
+              helper="Supports fractions like 0.75 or 1.5"
+              containerStyle={styles.creditField}
+            />
+          </Card>
+
+          {/* ---------- Assessment / grading mode ---------- */}
+          <Card style={styles.sectionCard}>
+            <Text
+              style={[styles.sectionTitle, { color: theme.colors.textPrimary, fontFamily: theme.fonts.bold }]}
+              accessibilityRole="header"
+            >
+              Assessment
+            </Text>
+            <Text
+              style={[styles.sectionSubtitle, { color: theme.colors.textSecondary, fontFamily: theme.fonts.regular }]}
+            >
+              Choose how this course is graded. Switching modes only clears the other value when you
+              explicitly change it.
+            </Text>
+
+            <View
+              style={[styles.segmentTrack, { backgroundColor: theme.colors.surfaceMuted }]}
+              accessibilityRole="radiogroup"
+              accessibilityLabel="Grade entry mode"
+            >
               <Pressable
                 onPress={() => {
                   setMode('grade');
@@ -221,10 +266,22 @@ export default function CourseEditorScreen() {
                 accessibilityRole="radio"
                 accessibilityState={{ selected: mode === 'grade' }}
                 accessibilityLabel="Letter grade entry"
-                style={[styles.modeBtn, { backgroundColor: mode === 'grade' ? theme.colors.accent : 'transparent', borderColor: mode === 'grade' ? theme.colors.accent : theme.colors.cardBorder }]}
+                style={[
+                  styles.segmentBtn,
+                  mode === 'grade'
+                    ? { backgroundColor: theme.colors.card, borderColor: theme.colors.cardBorder }
+                    : { backgroundColor: 'transparent', borderColor: 'transparent' },
+                ]}
               >
-                <Text style={{ color: mode === 'grade' ? theme.colors.accentOn : theme.colors.textPrimary, fontFamily: theme.fonts.medium, fontSize: 12 }}>
-                  Letter
+                <Type size={15} color={mode === 'grade' ? theme.colors.accent : theme.colors.textSecondary} />
+                <Text
+                  style={{
+                    color: mode === 'grade' ? theme.colors.accent : theme.colors.textSecondary,
+                    fontFamily: theme.fonts.semiBold,
+                    fontSize: 13,
+                  }}
+                >
+                  Letter grade
                 </Text>
               </Pressable>
               <Pressable
@@ -235,156 +292,232 @@ export default function CourseEditorScreen() {
                 accessibilityRole="radio"
                 accessibilityState={{ selected: mode === 'marks' }}
                 accessibilityLabel="Marks percentage entry"
-                style={[styles.modeBtn, { backgroundColor: mode === 'marks' ? theme.colors.accent : 'transparent', borderColor: mode === 'marks' ? theme.colors.accent : theme.colors.cardBorder }]}
+                style={[
+                  styles.segmentBtn,
+                  mode === 'marks'
+                    ? { backgroundColor: theme.colors.card, borderColor: theme.colors.cardBorder }
+                    : { backgroundColor: 'transparent', borderColor: 'transparent' },
+                ]}
               >
-                <Text style={{ color: mode === 'marks' ? theme.colors.accentOn : theme.colors.textPrimary, fontFamily: theme.fonts.medium, fontSize: 12 }}>
-                  Marks
+                <Percent size={15} color={mode === 'marks' ? theme.colors.accent : theme.colors.textSecondary} />
+                <Text
+                  style={{
+                    color: mode === 'marks' ? theme.colors.accent : theme.colors.textSecondary,
+                    fontFamily: theme.fonts.semiBold,
+                    fontSize: 13,
+                  }}
+                >
+                  Marks (%)
                 </Text>
               </Pressable>
             </View>
-          </View>
-        </View>
 
-        {mode === 'grade' ? (
-          <View>
-            <GradePicker
-              scale={app.activeScale}
-              value={letter}
-              onChange={(l) => {
-                setLetter(l);
-                if (fieldErrors.grade) setFieldErrors((p) => ({ ...p, grade: undefined }));
-              }}
-              error={fieldErrors.grade}
+            {mode === 'grade' ? (
+              <View style={styles.modeBody}>
+                <GradePicker
+                  scale={app.activeScale}
+                  value={letter}
+                  onChange={(l) => {
+                    setLetter(l);
+                    if (fieldErrors.grade) setFieldErrors((p) => ({ ...p, grade: undefined }));
+                  }}
+                  error={fieldErrors.grade}
+                />
+                <View style={[styles.modeHint, { backgroundColor: theme.colors.surfaceMuted }]}>
+                  <Text
+                    style={[styles.inProgressHint, { color: theme.colors.textSecondary, fontFamily: theme.fonts.regular }]}
+                  >
+                    Leave the grade empty to save this course as In Progress — it won't affect the
+                    GPA until graded.
+                  </Text>
+                </View>
+              </View>
+            ) : (
+              <View style={styles.modeBody}>
+                <TextField
+                  label="Marks percentage"
+                  value={marksText}
+                  onChangeText={(t) => {
+                    setMarksText(t);
+                    if (fieldErrors.marksPct) setFieldErrors((p) => ({ ...p, marksPct: undefined }));
+                  }}
+                  keyboardType="decimal-pad"
+                  placeholder="e.g. 87.5"
+                  accessibilityLabel="Marks percentage"
+                  error={fieldErrors.marksPct}
+                  helper={
+                    gradeFromMarks
+                      ? `Maps to grade ${gradeFromMarks.letter} (${gradeFromMarks.points.toFixed(2)} points) on ${app.activeScale.name}`
+                      : 'Enter 0-100; mapped through the active grading scale'
+                  }
+                />
+              </View>
+            )}
+          </Card>
+
+          {formError ? (
+            <View style={[styles.formErrorBox, { backgroundColor: theme.colors.dangerSoft }]}>
+              <Text
+                style={[styles.formError, { color: theme.colors.danger, fontFamily: theme.fonts.semiBold }]}
+                accessibilityRole="alert"
+              >
+                {formError}
+              </Text>
+            </View>
+          ) : null}
+
+          <View style={styles.actions}>
+            <Button
+              label="Cancel"
+              variant="ghost"
+              onPress={() => router.back()}
+              style={styles.actionBtn}
+              strongHaptic={false}
+              disabled={saving}
             />
-            <Text style={[styles.inProgressHint, { color: theme.colors.textTertiary, fontFamily: theme.fonts.regular }]}>
-              Leave the grade empty to save this course as In Progress — it won't affect the GPA until graded.
-            </Text>
-          </View>
-        ) : (
-          <View>
-            <TextField
-              label="Marks percentage"
-              value={marksText}
-              onChangeText={(t) => {
-                setMarksText(t);
-                if (fieldErrors.marksPct) setFieldErrors((p) => ({ ...p, marksPct: undefined }));
-              }}
-              keyboardType="decimal-pad"
-              placeholder="e.g. 87.5"
-              accessibilityLabel="Marks percentage"
-              error={fieldErrors.marksPct}
-              helper={
-                gradeFromMarks
-                  ? `Maps to grade ${gradeFromMarks.letter} (${gradeFromMarks.points.toFixed(2)} points) on ${app.activeScale.name}`
-                  : 'Enter 0-100; mapped through the active grading scale'
-              }
+            <Button
+              label={existing ? 'Save Changes' : 'Add Course'}
+              onPress={() => void onSave()}
+              loading={saving}
+              style={styles.actionBtn}
             />
           </View>
-        )}
 
-        {formError ? (
-          <Text style={[styles.formError, { color: theme.colors.danger, fontFamily: theme.fonts.medium }]} accessibilityRole="alert">
-            {formError}
-          </Text>
-        ) : null}
-
-        <View style={styles.actions}>
-          <Button label="Cancel" variant="ghost" onPress={() => router.back()} style={styles.actionBtn} strongHaptic={false} />
-          <Button label={existing ? 'Save Changes' : 'Add Course'} onPress={() => void onSave()} loading={saving} style={styles.actionBtn} />
-        </View>
-        {existing ? (
-          <Button
-            label="Delete Course"
-            variant="danger"
-            size="lg"
-            onPress={() => {
-              hapticWarning();
-              Alert.alert(
-                `Delete ${existing.name}?`,
-                'This course will be removed from this semester. This can\'t be undone.',
-                [
-                  { text: 'Cancel', style: 'cancel' },
-                  {
-                    text: 'Delete',
-                    style: 'destructive',
-                    onPress: () => {
-                      void (async () => {
-                        const result = await app.removeCourse(existing.id);
-                        if (!result.success) {
-                          Alert.alert('Could not delete course', result.error.message);
-                          return;
-                        }
-                        showSavedToast('Course deleted.');
-                        router.back();
-                      })();
-                    },
-                  },
-                ],
-              );
-            }}
-            style={styles.deleteBtn}
-            icon={<Trash2 size={16} color={theme.colors.danger} />}
-          />
-        ) : null}
-      </View>
+          {existing ? (
+            <View style={styles.dangerZone}>
+              <Text
+                style={[styles.dangerTitle, { color: theme.colors.textSecondary, fontFamily: theme.fonts.semiBold }]}
+              >
+                Danger zone
+              </Text>
+              <Button
+                label="Delete Course"
+                variant="danger"
+                size="lg"
+                onPress={() => {
+                  hapticWarning();
+                  Alert.alert(
+                    `Delete ${existing.name}?`,
+                    'This course will be removed from this semester. This can\'t be undone.',
+                    [
+                      { text: 'Cancel', style: 'cancel' },
+                      {
+                        text: 'Delete',
+                        style: 'destructive',
+                        onPress: () => {
+                          void (async () => {
+                            const result = await app.removeCourse(existing.id);
+                            if (!result.success) {
+                              Alert.alert('Could not delete course', result.error.message);
+                              return;
+                            }
+                            showSavedToast('Course deleted.');
+                            router.back();
+                          })();
+                        },
+                      },
+                    ],
+                  );
+                }}
+                style={styles.deleteBtn}
+                icon={<Trash2 size={16} color={theme.colors.danger} />}
+              />
+            </View>
+          ) : null}
+        </ScrollView>
+      </KeyboardAvoidingView>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  body: {
+  flex: {
     flex: 1,
+  },
+  scrollContent: {
     paddingHorizontal: 16,
     paddingTop: 8,
+    paddingBottom: 32,
+    flexGrow: 1,
+  },
+  sectionCard: {
+    padding: 16,
+    marginBottom: 14,
+  },
+  sectionTitle: {
+    fontSize: 16,
+    lineHeight: 22,
+    marginBottom: 12,
+  },
+  sectionSubtitle: {
+    fontSize: 12.5,
+    lineHeight: 18,
+    marginTop: -4,
+    marginBottom: 12,
+  },
+  creditField: {
+    marginTop: 14,
+  },
+  segmentTrack: {
+    flexDirection: 'row',
+    borderRadius: 14,
+    padding: 4,
+    gap: 4,
+  },
+  segmentBtn: {
+    flex: 1,
+    minHeight: 46,
+    borderRadius: 11,
+    borderWidth: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 7,
+    paddingHorizontal: 8,
+  },
+  modeBody: {
+    marginTop: 14,
+  },
+  modeHint: {
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    marginTop: 10,
   },
   inProgressHint: {
     fontSize: 12,
-    lineHeight: 17,
-    marginTop: 8,
+    lineHeight: 18,
   },
-  creditRow: {
-    flexDirection: 'row',
-    gap: 14,
-    marginTop: 14,
-    alignItems: 'flex-start',
-  },
-  creditField: {
-    flex: 1,
-  },
-  modeToggle: {
-    flex: 1.2,
-  },
-  modeLabel: {
-    fontSize: 13,
-    marginBottom: 6,
-  },
-  modeButtons: {
-    flexDirection: 'row',
-    gap: 8,
-  },
-  modeBtn: {
-    flex: 1,
-    minHeight: 50,
-    borderRadius: 12,
-    borderWidth: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+  formErrorBox: {
+    borderRadius: 13,
+    paddingHorizontal: 14,
+    paddingVertical: 11,
+    marginBottom: 4,
   },
   formError: {
     fontSize: 13,
     lineHeight: 19,
-    marginTop: 14,
   },
   actions: {
     flexDirection: 'row',
     gap: 10,
-    marginTop: 24,
+    marginTop: 10,
   },
   actionBtn: {
     flex: 1,
   },
+  dangerZone: {
+    marginTop: 22,
+  },
+  dangerTitle: {
+    fontSize: 12,
+    lineHeight: 17,
+    letterSpacing: 0.4,
+    textTransform: 'uppercase',
+    marginBottom: 8,
+    marginLeft: 2,
+  },
   deleteBtn: {
-    marginTop: 12,
     alignSelf: 'stretch',
   },
 });

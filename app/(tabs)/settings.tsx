@@ -1,25 +1,43 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Linking, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Alert,
+  Linking,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Switch,
+  Text,
+  View,
+} from 'react-native';
 import { useRouter } from 'expo-router';
 import * as DocumentPicker from 'expo-document-picker';
 import Constants from 'expo-constants';
+import { LinearGradient } from 'expo-linear-gradient';
 import {
-  Database,
+  ChevronRight,
   Download,
+  FileText,
   GraduationCap,
-  Info,
+  HardDrive,
+  LifeBuoy,
   Mail,
+  Monitor,
+  Moon,
   Phone,
+  RotateCcw,
+  Scale,
   Share2,
   ShieldCheck,
   Star,
+  Sun,
   Trash2,
   Upload,
+  Vibrate,
 } from 'lucide-react-native';
 import { Screen } from '@/ui/components/Screen';
 import { Header } from '@/ui/components/Header';
 import { Card, SectionTitle } from '@/ui/components/Card';
-import { SettingsRow } from '@/ui/components/SettingsRow';
 import { useTheme } from '@/hooks/useTheme';
 import { useApp } from '@/store/AppContext';
 import { shareBackupJson, shareText, readBackupFile } from '@/lib/export';
@@ -37,6 +55,114 @@ function backupSublabel(lastBackupAt: string | null): string {
   const date = new Date(lastBackupAt);
   if (Number.isNaN(date.getTime())) return 'Export everything as a JSON file';
   return `Last backup: ${date.toLocaleString()}`;
+}
+
+interface RowProps {
+  icon: React.ReactNode;
+  title: string;
+  subtitle?: string;
+  onPress?: () => void;
+  disabled?: boolean;
+  busy?: boolean;
+  danger?: boolean;
+  chevron?: boolean;
+  trailing?: React.ReactNode;
+  accessibilityLabel?: string;
+  testID?: string;
+}
+
+/**
+ * Unified settings row: 56pt minimum height, themed icon badge, optional
+ * busy spinner / chevron / custom trailing control. Renders a Pressable only
+ * when an onPress handler is provided (e.g. the haptics Switch row).
+ */
+function GroupRow({
+  icon,
+  title,
+  subtitle,
+  onPress,
+  disabled = false,
+  busy = false,
+  danger = false,
+  chevron = false,
+  trailing,
+  accessibilityLabel,
+  testID,
+}: RowProps) {
+  const theme = useTheme();
+  const inactive = disabled || busy;
+
+  const body = (
+    <>
+      <View
+        style={[
+          styles.rowIcon,
+          { backgroundColor: danger ? theme.colors.dangerSoft : theme.colors.accentSoft },
+        ]}
+      >
+        {icon}
+      </View>
+      <View style={styles.rowText}>
+        <Text
+          style={[
+            styles.rowTitle,
+            {
+              color: danger ? theme.colors.danger : theme.colors.textPrimary,
+              fontFamily: theme.fonts.medium,
+            },
+          ]}
+          allowFontScaling
+        >
+          {title}
+        </Text>
+        {subtitle ? (
+          <Text
+            style={[styles.rowSub, { color: theme.colors.textSecondary, fontFamily: theme.fonts.regular }]}
+            allowFontScaling
+          >
+            {subtitle}
+          </Text>
+        ) : null}
+      </View>
+      {busy ? <ActivityIndicator size="small" color={danger ? theme.colors.danger : theme.colors.accent} /> : null}
+      {!busy && trailing ? trailing : null}
+      {!busy && !trailing && chevron ? (
+        <ChevronRight size={17} color={theme.colors.textTertiary} />
+      ) : null}
+    </>
+  );
+
+  if (!onPress) {
+    return (
+      <View style={styles.row} testID={testID}>
+        {body}
+      </View>
+    );
+  }
+
+  return (
+    <Pressable
+      onPress={onPress}
+      disabled={inactive}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel ?? title}
+      accessibilityState={{ disabled: inactive, busy }}
+      testID={testID}
+      style={({ pressed }) => [
+        styles.row,
+        {
+          opacity: inactive ? (busy ? 1 : 0.5) : pressed ? 0.72 : 1,
+        },
+      ]}
+    >
+      {body}
+    </Pressable>
+  );
+}
+
+function RowDivider() {
+  const theme = useTheme();
+  return <View style={[styles.divider, { backgroundColor: theme.colors.cardBorder }]} />;
 }
 
 export default function SettingsScreen() {
@@ -63,6 +189,8 @@ export default function SettingsScreen() {
     { value: 'light', label: 'Light' },
     { value: 'dark', label: 'Dark' },
   ];
+
+  const anyBusy = backupBusy || restoreBusy || safetyBusy;
 
   const persistSettings = useCallback(
     async (patch: Partial<AppSettings>) => {
@@ -116,7 +244,7 @@ export default function SettingsScreen() {
       hapticWarning();
       Alert.alert(
         'Restore backup?',
-        'This will replace all current data with the backup. A safety copy of your current data will be kept on this device.',
+        'This replaces all programs, semesters, courses and settings on this device with the selected backup. Your current data is automatically saved as a safety copy first.',
         [
           { text: 'Cancel', style: 'cancel' },
           {
@@ -161,7 +289,7 @@ export default function SettingsScreen() {
     hapticWarning();
     Alert.alert(
       'Restore previous data?',
-      'This replaces your current data with the on-device safety copy saved before your last restore. A safety copy of your current data will be kept.',
+      'This replaces your current data with the safety copy saved before your last restore. Your current data will also be kept as a new safety copy.',
       [
         { text: 'Cancel', style: 'cancel' },
         {
@@ -200,7 +328,7 @@ export default function SettingsScreen() {
     hapticWarning();
     Alert.alert(
       'Clear all data?',
-      'This will permanently delete every program, semester, course, and custom scale, and reset settings. This can\'t be undone. Consider exporting a backup first.',
+      'This permanently deletes every program, semester, course and custom scale, and resets all settings. This cannot be undone. Export a backup first if you want to keep a copy.',
       [
         { text: 'Cancel', style: 'cancel' },
         {
@@ -250,14 +378,33 @@ export default function SettingsScreen() {
 
   const version = Constants.expoConfig?.version ?? '1.0.0';
 
+  const renderThemeIcon = (value: ThemePreference, color: string) => {
+    if (value === 'light') return <Sun size={15} color={color} />;
+    if (value === 'dark') return <Moon size={15} color={color} />;
+    return <Monitor size={15} color={color} />;
+  };
+
   return (
     <Screen>
       <Header title="Settings" subtitle={`PakiGPA · v${version}`} noBack />
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+      >
+        {/* ------------------------------------------------ Appearance */}
         <SectionTitle title="Appearance" />
         <Card>
-          <Text style={[styles.cardTitle, { color: theme.colors.textPrimary, fontFamily: theme.fonts.medium }]}>Theme</Text>
-          <View style={styles.segmentRow} accessibilityRole="radiogroup" accessibilityLabel="Theme preference">
+          <Text
+            style={[styles.fieldLabel, { color: theme.colors.textSecondary, fontFamily: theme.fonts.semiBold }]}
+          >
+            Theme
+          </Text>
+          <View
+            style={[styles.themeTrack, { backgroundColor: theme.colors.inputBg }]}
+            accessibilityRole="radiogroup"
+            accessibilityLabel="Theme preference"
+          >
             {themeOptions.map((opt) => {
               const selected = app.settings.themePreference === opt.value;
               return (
@@ -271,19 +418,20 @@ export default function SettingsScreen() {
                   accessibilityState={{ selected }}
                   accessibilityLabel={`${opt.label} theme`}
                   style={[
-                    styles.segment,
-                    {
-                      backgroundColor: selected ? theme.colors.accent : 'transparent',
-                      borderColor: selected ? theme.colors.accent : theme.colors.cardBorder,
-                    },
+                    styles.themeSegment,
+                    selected ? { backgroundColor: theme.colors.accent } : null,
                   ]}
                 >
+                  {renderThemeIcon(opt.value, selected ? theme.colors.accentOn : theme.colors.textSecondary)}
                   <Text
-                    style={{
-                      color: selected ? theme.colors.accentOn : theme.colors.textPrimary,
-                      fontFamily: theme.fonts.medium,
-                      fontSize: 13,
-                    }}
+                    style={[
+                      styles.themeLabel,
+                      {
+                        color: selected ? theme.colors.accentOn : theme.colors.textSecondary,
+                        fontFamily: theme.fonts.medium,
+                      },
+                    ]}
+                    allowFontScaling
                   >
                     {opt.label}
                   </Text>
@@ -291,150 +439,237 @@ export default function SettingsScreen() {
               );
             })}
           </View>
-          <View style={styles.switchRow}>
-            <View style={styles.switchLabels}>
-              <Text style={[styles.rowLabel, { color: theme.colors.textPrimary, fontFamily: theme.fonts.medium }]}>
-                Haptic feedback
-              </Text>
-              <Text style={[styles.rowSub, { color: theme.colors.textTertiary, fontFamily: theme.fonts.regular }]}>
-                Vibration on key interactions
-              </Text>
-            </View>
-            <Switch
-              value={app.settings.hapticsEnabled}
-              onValueChange={(value) => {
-                void persistSettings({ hapticsEnabled: value });
-              }}
-              trackColor={{ false: theme.colors.skeleton, true: theme.colors.accent }}
-              thumbColor="#FFFFFF"
-              accessibilityLabel="Haptic feedback"
-            />
-          </View>
-        </Card>
 
-        <SectionTitle title="Academic" />
-        <Card style={styles.groupCard}>
-          <SettingsRow
-            label="Programs & degrees"
-            sublabel="Multi-degree tracking and active program"
-            icon={<GraduationCap size={18} color={theme.colors.accent} />}
-            onPress={() => router.push('/degrees')}
-          />
-          <SettingsRow
-            label="Grading scales"
-            sublabel="University tables and custom scale builder"
-            icon={<ShieldCheck size={18} color={theme.colors.accent} />}
-            onPress={() => router.push('/scales')}
-          />
-          <View style={styles.backupBlock}>
-            <SettingsRow
-              label={backupBusy ? 'Preparing backup…' : 'Backup data'}
-              sublabel={backupSublabel(app.settings.lastBackupAt)}
-              icon={backupBusy ? <ActivityIndicator size="small" color={theme.colors.accent} /> : <Download size={18} color={theme.colors.accent} />}
-              onPress={() => {
-                void onBackup();
-              }}
-            />
-            <SettingsRow
-              label={restoreBusy ? 'Reading file…' : 'Restore from backup'}
-              sublabel="Import a previously exported JSON backup"
-              icon={restoreBusy ? <ActivityIndicator size="small" color={theme.colors.accent} /> : <Upload size={18} color={theme.colors.accent} />}
-              onPress={() => {
-                void onRestore();
-              }}
-            />
-            {hasSafety ? (
-              <SettingsRow
-                label={safetyBusy ? 'Restoring previous data…' : 'Restore previous data'}
-                sublabel="Undo your last restore with the on-device safety copy"
-                icon={safetyBusy ? <ActivityIndicator size="small" color={theme.colors.accent} /> : <Upload size={18} color={theme.colors.accent} />}
-                onPress={() => {
-                  if (!safetyBusy && !restoreBusy) onRestoreSafety();
-                }}
-              />
-            ) : null}
-          </View>
-        </Card>
-
-        <SectionTitle title="Developer Support" />
-        <Card style={styles.groupCard}>
-          <SettingsRow
-            label="Developer Support"
-            sublabel="Contact, rate the app, share"
-            icon={<Info size={18} color={theme.colors.accent} />}
-            onPress={() => router.push('/support')}
-          />
-          <View style={styles.supportHeader}>
-            <Text style={[styles.supportName, { color: theme.colors.textPrimary, fontFamily: theme.fonts.semiBold }]}>
-              HAMZA
+          <View style={styles.themeHintRow}>
+            <Text
+              style={[styles.themeHint, { color: theme.colors.textSecondary, fontFamily: theme.fonts.regular }]}
+              allowFontScaling
+            >
+              System follows your device appearance.
             </Text>
           </View>
-          <SettingsRow
-            label={SUPPORT_EMAIL}
-            sublabel="Email support"
-            icon={<Mail size={18} color={theme.colors.accent} />}
+
+          <RowDivider />
+
+          <GroupRow
+            icon={<Vibrate size={19} color={theme.colors.accent} />}
+            title="Haptic feedback"
+            subtitle="Vibration on key interactions"
+            trailing={
+              <Switch
+                value={app.settings.hapticsEnabled}
+                onValueChange={(value) => {
+                  void persistSettings({ hapticsEnabled: value });
+                }}
+                trackColor={{ false: theme.colors.skeleton, true: theme.colors.accent }}
+                thumbColor="#FFFFFF"
+                accessibilityLabel="Haptic feedback"
+              />
+            }
+          />
+        </Card>
+
+        {/* ------------------------------------------------ Academic */}
+        <SectionTitle title="Academic" />
+        <Card style={styles.groupCard}>
+          <GroupRow
+            icon={<GraduationCap size={19} color={theme.colors.accent} />}
+            title="Programs & degrees"
+            subtitle="Multi-degree tracking and the active program"
+            chevron
+            onPress={() => router.push('/degrees')}
+          />
+          <RowDivider />
+          <GroupRow
+            icon={<Scale size={19} color={theme.colors.accent} />}
+            title="Grading scales"
+            subtitle="University tables and the custom scale builder"
+            chevron
+            onPress={() => router.push('/scales')}
+          />
+        </Card>
+
+        {/* ------------------------------------------ Backup & Restore */}
+        <SectionTitle title="Backup & Restore" />
+        <Card style={styles.groupCard}>
+          <GroupRow
+            icon={<Download size={19} color={theme.colors.accent} />}
+            title={backupBusy ? 'Preparing backup…' : 'Back up data'}
+            subtitle={backupSublabel(app.settings.lastBackupAt)}
+            busy={backupBusy}
+            disabled={anyBusy}
+            onPress={() => {
+              void onBackup();
+            }}
+            testID="settings-backup"
+          />
+          <RowDivider />
+          <GroupRow
+            icon={<Upload size={19} color={theme.colors.accent} />}
+            title={restoreBusy ? 'Working with backup…' : 'Restore from backup'}
+            subtitle="Import a previously exported JSON backup"
+            busy={restoreBusy}
+            disabled={anyBusy}
+            onPress={() => {
+              void onRestore();
+            }}
+            testID="settings-restore"
+          />
+          {hasSafety ? (
+            <>
+              <RowDivider />
+              <GroupRow
+                icon={<RotateCcw size={19} color={theme.colors.accent} />}
+                title={safetyBusy ? 'Restoring safety copy…' : 'Restore previous data'}
+                subtitle="Undo your last restore with the on-device safety copy"
+                busy={safetyBusy}
+                disabled={anyBusy}
+                onPress={onRestoreSafety}
+                testID="settings-restore-safety"
+              />
+            </>
+          ) : null}
+          <View style={styles.inlineNote}>
+            <ShieldCheck size={14} color={theme.colors.secondary} style={styles.inlineNoteIcon} />
+            <Text
+              style={[styles.inlineNoteText, { color: theme.colors.textSecondary, fontFamily: theme.fonts.regular }]}
+              allowFontScaling
+            >
+              Restoring replaces current data. PakiGPA keeps an automatic safety copy on this device before every
+              restore.
+            </Text>
+          </View>
+        </Card>
+
+        {/* ------------------------------------------------ Support */}
+        <SectionTitle title="Support" />
+        <Card style={styles.groupCard}>
+          <GroupRow
+            icon={<LifeBuoy size={19} color={theme.colors.accent} />}
+            title="Help & Support"
+            subtitle="Contact the developer or report an issue"
+            chevron
+            onPress={() => router.push('/support')}
+          />
+          <RowDivider />
+          <GroupRow
+            icon={<Mail size={19} color={theme.colors.accent} />}
+            title={SUPPORT_EMAIL}
+            subtitle="Email support"
             onPress={onContactEmail}
+            accessibilityLabel={`Email support at ${SUPPORT_EMAIL}`}
           />
-          <SettingsRow
-            label={SUPPORT_PHONE}
-            sublabel="Call or WhatsApp"
-            icon={<Phone size={18} color={theme.colors.accent} />}
+          <RowDivider />
+          <GroupRow
+            icon={<Phone size={19} color={theme.colors.accent} />}
+            title={SUPPORT_PHONE}
+            subtitle="Call or WhatsApp"
             onPress={onContactPhone}
+            accessibilityLabel={`Call or WhatsApp ${SUPPORT_PHONE}`}
           />
-          <SettingsRow
-            label="Rate PakiGPA"
-            sublabel="Open the Play Store listing"
-            icon={<Star size={18} color={theme.colors.accent} />}
+          <RowDivider />
+          <GroupRow
+            icon={<Star size={19} color={theme.colors.accent} />}
+            title="Rate PakiGPA"
+            subtitle="Open the Play Store listing"
             onPress={onRateApp}
           />
-          <SettingsRow
-            label="Share PakiGPA"
-            sublabel="Send the app link to a friend"
-            icon={<Share2 size={18} color={theme.colors.accent} />}
+          <RowDivider />
+          <GroupRow
+            icon={<Share2 size={19} color={theme.colors.accent} />}
+            title="Share PakiGPA"
+            subtitle="Send the app link to a friend"
             onPress={onShareApp}
           />
         </Card>
 
+        {/* ------------------------------------------------ About */}
         <SectionTitle title="About" />
         <Card>
           <View style={styles.aboutRow}>
-            <Info size={18} color={theme.colors.accent} />
+            <LinearGradient
+              colors={[theme.colors.gradientStart, theme.colors.gradientEnd]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={styles.aboutBadge}
+            >
+              <GraduationCap size={24} color="#FFFFFF" />
+            </LinearGradient>
             <View style={styles.aboutTextWrap}>
-              <Text style={[styles.aboutTitle, { color: theme.colors.textPrimary, fontFamily: theme.fonts.semiBold }]}>
+              <Text
+                style={[styles.aboutTitle, { color: theme.colors.textPrimary, fontFamily: theme.fonts.semiBold }]}
+                allowFontScaling
+              >
                 PakiGPA v{version}
               </Text>
-              <Text style={[styles.aboutSub, { color: theme.colors.textTertiary, fontFamily: theme.fonts.regular }]}>
+              <Text
+                style={[styles.aboutSub, { color: theme.colors.textSecondary, fontFamily: theme.fonts.regular }]}
+                allowFontScaling
+              >
                 Made with care by HAMZA POWERPLAYER
               </Text>
             </View>
           </View>
-          <View style={styles.legalDivider} />
-          <SettingsRow
-            label="Terms & Conditions"
-            icon={<Database size={18} color={theme.colors.accent} />}
+          <RowDivider />
+          <GroupRow
+            icon={<FileText size={19} color={theme.colors.accent} />}
+            title="Terms & Conditions"
+            chevron
             onPress={() => router.push('/legal/terms')}
           />
-          <SettingsRow
-            label="Privacy Policy"
-            icon={<ShieldCheck size={18} color={theme.colors.accent} />}
+          <RowDivider />
+          <GroupRow
+            icon={<ShieldCheck size={19} color={theme.colors.accent} />}
+            title="Privacy Policy"
+            chevron
             onPress={() => router.push('/legal/privacy')}
           />
         </Card>
 
-        <SectionTitle title="Data" />
-        <Card style={styles.groupCard}>
-          <SettingsRow
-            label="Clear All Data"
-            sublabel="Delete everything stored on this device"
-            icon={<Trash2 size={18} color={theme.colors.danger} />}
-            onPress={confirmClearAll}
+        {/* --------------------------------------------- Danger Zone */}
+        <View
+          style={styles.dangerHeader}
+          accessibilityRole="header"
+        >
+          <Trash2 size={16} color={theme.colors.danger} />
+          <Text
+            style={[styles.dangerHeaderText, { color: theme.colors.danger, fontFamily: theme.fonts.semiBold }]}
+            allowFontScaling
+          >
+            Danger Zone
+          </Text>
+        </View>
+        <Card style={[styles.dangerCard, { borderColor: theme.colors.danger }]}>
+          <GroupRow
+            icon={<Trash2 size={19} color={theme.colors.danger} />}
+            title="Clear all data"
+            subtitle="Delete everything stored on this device and reset settings"
             danger
+            disabled={anyBusy}
+            onPress={confirmClearAll}
+            testID="settings-clear-all"
           />
+          <View style={styles.dangerNote}>
+            <Text
+              style={[styles.dangerNoteText, { color: theme.colors.textSecondary, fontFamily: theme.fonts.regular }]}
+              allowFontScaling
+            >
+              This permanently removes all programs, semesters, courses and custom scales. Consider exporting a backup
+              first.
+            </Text>
+          </View>
         </Card>
 
-        <Text style={[styles.footer, { color: theme.colors.textTertiary, fontFamily: theme.fonts.regular }]}>
-          Your grades and courses are stored on this device. Export a backup before switching devices.
-        </Text>
+        <View style={styles.footerNote}>
+          <HardDrive size={16} color={theme.colors.textSecondary} />
+          <Text
+            style={[styles.footerText, { color: theme.colors.textSecondary, fontFamily: theme.fonts.regular }]}
+            allowFontScaling
+          >
+            Your grades and courses are stored only on this device. Export a JSON backup before switching phones or
+            resetting this one.
+          </Text>
+        </View>
       </ScrollView>
     </Screen>
   );
@@ -443,78 +678,151 @@ export default function SettingsScreen() {
 const styles = StyleSheet.create({
   content: {
     paddingHorizontal: 16,
-    paddingBottom: 32,
-  },
-  cardTitle: {
-    fontSize: 15,
-    marginBottom: 10,
-  },
-  segmentRow: {
-    flexDirection: 'row',
-    gap: 8,
-    marginBottom: 14,
-  },
-  segment: {
-    flex: 1,
-    minHeight: 44,
-    borderRadius: 12,
-    borderWidth: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  switchRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  switchLabels: {
-    flex: 1,
-    paddingRight: 12,
-  },
-  rowLabel: {
-    fontSize: 15,
-  },
-  rowSub: {
-    fontSize: 12,
-    marginTop: 1,
+    paddingBottom: 36,
   },
   groupCard: {
-    paddingTop: 6,
+    paddingTop: 4,
+    paddingBottom: 4,
+  },
+  fieldLabel: {
+    fontSize: 13,
+    marginBottom: 9,
+    paddingHorizontal: 2,
+  },
+  themeTrack: {
+    flexDirection: 'row',
+    gap: 4,
+    padding: 4,
+    borderRadius: 14,
+  },
+  themeSegment: {
+    flex: 1,
+    minHeight: 44,
+    borderRadius: 11,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    paddingHorizontal: 6,
+  },
+  themeLabel: {
+    fontSize: 13,
+  },
+  themeHintRow: {
+    paddingHorizontal: 2,
+    paddingTop: 8,
+    paddingBottom: 4,
+  },
+  themeHint: {
+    fontSize: 12,
+    lineHeight: 17,
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    minHeight: 56,
+    paddingVertical: 9,
+    paddingHorizontal: 2,
+  },
+  rowIcon: {
+    width: 38,
+    height: 38,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 13,
+  },
+  rowText: {
+    flex: 1,
+    paddingRight: 10,
+  },
+  rowTitle: {
+    fontSize: 15,
+    lineHeight: 20,
+  },
+  rowSub: {
+    fontSize: 12.5,
+    lineHeight: 18,
+    marginTop: 2,
+  },
+  divider: {
+    height: StyleSheet.hairlineWidth,
+    marginLeft: 51,
+  },
+  inlineNote: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 9,
+    paddingHorizontal: 4,
+    paddingTop: 10,
     paddingBottom: 6,
   },
-  backupBlock: {},
-  supportHeader: {
-    paddingTop: 8,
-    paddingLeft: 4,
-    paddingBottom: 2,
+  inlineNoteIcon: {
+    marginTop: 2,
   },
-  supportName: {
-    fontSize: 15,
+  inlineNoteText: {
+    flex: 1,
+    fontSize: 12,
+    lineHeight: 18,
   },
   aboutRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: 13,
     paddingVertical: 8,
+    paddingHorizontal: 2,
+  },
+  aboutBadge: {
+    width: 50,
+    height: 50,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   aboutTextWrap: {
     flex: 1,
   },
   aboutTitle: {
-    fontSize: 15,
+    fontSize: 16,
+    lineHeight: 22,
   },
   aboutSub: {
-    fontSize: 12,
+    fontSize: 12.5,
+    lineHeight: 18,
     marginTop: 2,
   },
-  legalDivider: {
-    height: StyleSheet.hairlineWidth,
-    backgroundColor: 'transparent',
-    marginVertical: 2,
+  dangerHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginTop: 24,
+    marginBottom: 10,
+    paddingHorizontal: 4,
   },
-  footer: {
-    textAlign: 'center',
+  dangerHeaderText: {
+    fontSize: 16,
+  },
+  dangerCard: {
+    borderWidth: 1,
+  },
+  dangerNote: {
+    paddingHorizontal: 4,
+    paddingTop: 2,
+    paddingBottom: 6,
+  },
+  dangerNoteText: {
     fontSize: 12,
-    marginTop: 20,
+    lineHeight: 18,
+  },
+  footerNote: {
+    alignItems: 'center',
+    gap: 8,
+    paddingHorizontal: 20,
+    marginTop: 22,
+  },
+  footerText: {
+    fontSize: 12,
+    lineHeight: 18,
+    textAlign: 'center',
   },
 });

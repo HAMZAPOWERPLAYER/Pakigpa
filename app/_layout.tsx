@@ -25,7 +25,11 @@ function RootNavigator() {
     }
   }, [ready, fontsLoaded]);
 
-  if (!ready || !fontsLoaded) return <View style={styles.fill} />;
+  if (!ready || !fontsLoaded) {
+    // The splash overlay covers this; the themed background avoids a white
+    // flash on dark-mode cold starts if the splash hides early.
+    return <View style={[styles.fill, { backgroundColor: theme.colors.background }]} />;
+  }
 
   const showOnboarding = !settings.onboardingDone;
   // Legal pages must stay reachable from onboarding (the acknowledgment
@@ -39,20 +43,31 @@ function RootNavigator() {
         screenOptions={{
           headerShown: false,
           contentStyle: { backgroundColor: theme.colors.background },
-          animation: 'fade_from_bottom',
+          // Gentle default; pushed detail screens opt into the platform
+          // push transition and modals keep the bottom slide.
+          animation: 'fade',
         }}
       >
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="onboarding" options={{ gestureEnabled: false }} />
-        <Stack.Screen name="semester/new" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
-        <Stack.Screen name="semester/[id]" />
-        <Stack.Screen name="course/edit" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
-        <Stack.Screen name="degrees" />
-        <Stack.Screen name="scales" />
-        <Stack.Screen name="scale-builder" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
-        <Stack.Screen name="support" />
-        <Stack.Screen name="legal/terms" />
-        <Stack.Screen name="legal/privacy" />
+        <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
+        <Stack.Screen name="onboarding" options={{ gestureEnabled: false, animation: 'fade' }} />
+        <Stack.Screen
+          name="semester/new"
+          options={{ presentation: 'modal', animation: 'slide_from_bottom' }}
+        />
+        <Stack.Screen name="semester/[id]" options={{ animation: 'slide_from_right' }} />
+        <Stack.Screen
+          name="course/edit"
+          options={{ presentation: 'modal', animation: 'slide_from_bottom' }}
+        />
+        <Stack.Screen name="degrees" options={{ animation: 'slide_from_right' }} />
+        <Stack.Screen name="scales" options={{ animation: 'slide_from_right' }} />
+        <Stack.Screen
+          name="scale-builder"
+          options={{ presentation: 'modal', animation: 'slide_from_bottom' }}
+        />
+        <Stack.Screen name="support" options={{ animation: 'slide_from_right' }} />
+        <Stack.Screen name="legal/terms" options={{ animation: 'slide_from_right' }} />
+        <Stack.Screen name="legal/privacy" options={{ animation: 'slide_from_right' }} />
       </Stack>
       {showOnboarding && !onOnboardingFlow ? <Redirect href="/onboarding" /> : null}
     </>

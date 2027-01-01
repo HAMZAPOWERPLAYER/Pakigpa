@@ -7,18 +7,46 @@ interface EmptyStateProps {
   title: string;
   message: string;
   action?: React.ReactNode;
+  /** Tighter spacing for use inside cards / short sections. */
+  compact?: boolean;
+  testID?: string;
 }
 
 /** Friendly empty state — never a blank screen. */
-export function EmptyState({ icon, title, message, action }: EmptyStateProps) {
+export function EmptyState({ icon, title, message, action, compact = false, testID }: EmptyStateProps) {
   const theme = useTheme();
   return (
-    <View style={styles.wrap} accessibilityRole="text" accessibilityLabel={`${title}. ${message}`}>
-      <View style={[styles.iconWrap, { backgroundColor: theme.colors.accentSoft }]}>{icon}</View>
-      <Text style={[styles.title, { color: theme.colors.textPrimary, fontFamily: theme.fonts.semiBold }]}>
+    <View
+      style={[styles.wrap, compact ? styles.wrapCompact : null]}
+      accessibilityRole="text"
+      accessibilityLabel={`${title}. ${message}`}
+      testID={testID}
+    >
+      <View
+        style={[
+          styles.iconWrap,
+          compact ? styles.iconWrapCompact : null,
+          { backgroundColor: theme.colors.accentSoft },
+        ]}
+      >
+        {icon}
+      </View>
+      <Text
+        style={[
+          styles.title,
+          compact ? styles.titleCompact : null,
+          { color: theme.colors.textPrimary, fontFamily: theme.fonts.semiBold },
+        ]}
+      >
         {title}
       </Text>
-      <Text style={[styles.message, { color: theme.colors.textSecondary, fontFamily: theme.fonts.regular }]}>
+      <Text
+        style={[
+          styles.message,
+          compact ? styles.messageCompact : null,
+          { color: theme.colors.textSecondary, fontFamily: theme.fonts.regular },
+        ]}
+      >
         {message}
       </Text>
       {action ? <View style={styles.action}>{action}</View> : null}
@@ -32,6 +60,10 @@ const styles = StyleSheet.create({
     paddingVertical: 48,
     paddingHorizontal: 32,
   },
+  wrapCompact: {
+    paddingVertical: 28,
+    paddingHorizontal: 20,
+  },
   iconWrap: {
     width: 72,
     height: 72,
@@ -40,15 +72,31 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: 16,
   },
+  iconWrapCompact: {
+    width: 56,
+    height: 56,
+    borderRadius: 18,
+    marginBottom: 12,
+  },
   title: {
     fontSize: 18,
+    lineHeight: 24,
     textAlign: 'center',
+  },
+  titleCompact: {
+    fontSize: 16,
+    lineHeight: 22,
   },
   message: {
     fontSize: 14,
     lineHeight: 21,
     textAlign: 'center',
     marginTop: 8,
+  },
+  messageCompact: {
+    fontSize: 13,
+    lineHeight: 19,
+    marginTop: 6,
   },
   action: {
     marginTop: 20,

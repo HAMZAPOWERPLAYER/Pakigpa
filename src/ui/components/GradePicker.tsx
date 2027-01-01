@@ -2,6 +2,7 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Check, ChevronDown, X } from 'lucide-react-native';
 import { useTheme } from '@/hooks/useTheme';
+import { MIN_TOUCH_TARGET } from '@/lib/theme';
 import type { GradingScale } from '@/types';
 import { findGradeByLetter, normalizeLetter } from '@/lib/calculator';
 import { hapticSelection } from '@/lib/haptics';
@@ -26,7 +27,9 @@ export function GradePicker({ scale, value, onChange, error, label = 'Grade' }: 
 
   return (
     <View>
-      <Text style={[styles.label, { color: theme.colors.textSecondary, fontFamily: theme.fonts.medium }]}>
+      <Text
+        style={[styles.label, { color: theme.colors.textSecondary, fontFamily: theme.fonts.medium }]}
+      >
         {label}
       </Text>
       <Pressable
@@ -36,11 +39,13 @@ export function GradePicker({ scale, value, onChange, error, label = 'Grade' }: 
         }}
         accessibilityRole="button"
         accessibilityLabel={`${label}, selected: ${display}. Tap to change.`}
-        style={[
+        accessibilityState={{ expanded: open }}
+        style={({ pressed }) => [
           styles.field,
           {
             backgroundColor: theme.colors.inputBg,
-            borderColor: hasError ? theme.colors.danger : theme.colors.cardBorder,
+            borderColor: hasError ? theme.colors.danger : theme.colors.borderStrong,
+            opacity: pressed ? 0.85 : 1,
           },
         ]}
       >
@@ -48,14 +53,15 @@ export function GradePicker({ scale, value, onChange, error, label = 'Grade' }: 
           style={[
             styles.value,
             {
-              color: selected ? theme.colors.textPrimary : theme.colors.textTertiary,
+              color: selected ? theme.colors.textPrimary : theme.colors.textSecondary,
               fontFamily: selected ? theme.fonts.semiBold : theme.fonts.regular,
             },
           ]}
+          numberOfLines={1}
         >
           {display}
         </Text>
-        <ChevronDown size={18} color={theme.colors.textTertiary} />
+        <ChevronDown size={18} color={theme.colors.textSecondary} />
       </Pressable>
       {hasError ? (
         <Text
@@ -68,11 +74,16 @@ export function GradePicker({ scale, value, onChange, error, label = 'Grade' }: 
 
       <ModalSheet visible={open} onClose={() => setOpen(false)} accessibilityLabel="Choose a grade">
         <View style={styles.sheetHeaderRow}>
-          <View>
-            <Text style={[styles.sheetTitle, { color: theme.colors.textPrimary, fontFamily: theme.fonts.semiBold }]}>
+          <View style={styles.sheetHeaderText}>
+            <Text
+              style={[styles.sheetTitle, { color: theme.colors.textPrimary, fontFamily: theme.fonts.semiBold }]}
+              accessibilityRole="header"
+            >
               Choose a grade
             </Text>
-            <Text style={[styles.sheetSubtitle, { color: theme.colors.textTertiary, fontFamily: theme.fonts.regular }]}>
+            <Text
+              style={[styles.sheetSubtitle, { color: theme.colors.textSecondary, fontFamily: theme.fonts.regular }]}
+            >
               {scale.name}
               {scale.university ? ` · ${scale.university}` : ''}
             </Text>
@@ -86,7 +97,8 @@ export function GradePicker({ scale, value, onChange, error, label = 'Grade' }: 
               }}
               accessibilityRole="button"
               accessibilityLabel="Clear grade — mark course as in progress"
-              style={[styles.clearBtn, { backgroundColor: theme.colors.inputBg }]}
+              hitSlop={10}
+              style={[styles.clearBtn, { backgroundColor: theme.colors.surfaceMuted }]}
             >
               <X size={14} color={theme.colors.textSecondary} />
               <Text style={[styles.clearText, { color: theme.colors.textSecondary, fontFamily: theme.fonts.medium }]}>
@@ -108,11 +120,13 @@ export function GradePicker({ scale, value, onChange, error, label = 'Grade' }: 
                 }}
                 accessibilityRole="button"
                 accessibilityLabel={`Grade ${g.letter}, ${g.points} points${isSelected ? ', selected' : ''}`}
-                style={[
+                accessibilityState={{ selected: isSelected }}
+                style={({ pressed }) => [
                   styles.gradeCell,
                   {
                     backgroundColor: isSelected ? theme.colors.accentSoft : theme.colors.inputBg,
-                    borderColor: isSelected ? theme.colors.accent : theme.colors.cardBorder,
+                    borderColor: isSelected ? theme.colors.accent : theme.colors.border,
+                    opacity: pressed ? 0.8 : 1,
                   },
                 ]}
               >
@@ -124,7 +138,9 @@ export function GradePicker({ scale, value, onChange, error, label = 'Grade' }: 
                 >
                   {g.letter}
                 </Text>
-                <Text style={[styles.gradePoints, { color: theme.colors.textSecondary, fontFamily: theme.fonts.medium }]}>
+                <Text
+                  style={[styles.gradePoints, { color: theme.colors.textSecondary, fontFamily: theme.fonts.medium }]}
+                >
                   {g.points.toFixed(2)}
                 </Text>
                 {isSelected ? <Check size={14} color={theme.colors.accent} style={styles.check} /> : null}
@@ -140,6 +156,7 @@ export function GradePicker({ scale, value, onChange, error, label = 'Grade' }: 
 const styles = StyleSheet.create({
   label: {
     fontSize: 13,
+    lineHeight: 18,
     marginBottom: 6,
   },
   field: {
@@ -150,35 +167,44 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: 8,
   },
   value: {
     fontSize: 15,
+    flexShrink: 1,
   },
   error: {
     fontSize: 12,
+    lineHeight: 17,
     marginTop: 6,
   },
   sheetTitle: {
     fontSize: 18,
+    lineHeight: 24,
     marginBottom: 2,
   },
   sheetSubtitle: {
     fontSize: 12,
-    marginBottom: 0,
+    lineHeight: 17,
   },
   sheetHeaderRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     justifyContent: 'space-between',
+    gap: 12,
     marginBottom: 14,
+  },
+  sheetHeaderText: {
+    flex: 1,
+    minWidth: 0,
   },
   clearBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
     borderRadius: 999,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
+    paddingHorizontal: 12,
+    minHeight: 36,
   },
   clearText: {
     fontSize: 12,
@@ -190,16 +216,22 @@ const styles = StyleSheet.create({
   },
   gradeCell: {
     width: '31%',
+    flexGrow: 1,
+    minHeight: MIN_TOUCH_TARGET + 4,
     borderWidth: 1,
     borderRadius: 12,
     paddingVertical: 10,
+    paddingHorizontal: 6,
     alignItems: 'center',
+    justifyContent: 'center',
   },
   gradeLetter: {
     fontSize: 16,
+    lineHeight: 21,
   },
   gradePoints: {
     fontSize: 12,
+    lineHeight: 16,
     marginTop: 2,
   },
   check: {
